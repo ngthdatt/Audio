@@ -1,0 +1,3386 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Listening Studio</title>
+  <!-- =====================================================================
+       LOGO & THÔNG TIN KHI ĐƯA LÊN GITHUB PAGES
+       - Logo SVG mặc định hoạt động ngay không cần tải thêm ảnh.
+       - Nếu bạn tải file logo.png riêng lên GitHub (cùng thư mục index.html),
+         hãy bỏ comment 3 dòng có ghi ./logo.png bên dưới.
+       ===================================================================== -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230284c7'/%3E%3Cstop offset='55%25' stop-color='%230d9488'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 35v-3a14 14 0 0 1 28 0v3' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round'/%3E%3Crect x='14' y='33' width='9' height='15' rx='4' fill='%23ffffff'/%3E%3Crect x='41' y='33' width='9' height='15' rx='4' fill='%23ffffff'/%3E%3Cpath d='M28 40v-5M32 43V32M36 40v-5' stroke='%23fef08a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <!-- <link rel="icon" type="image/png" href="./logo.png" /> -->
+  <!-- <link rel="apple-touch-icon" href="./logo.png" /> -->
+  <meta name="theme-color" content="#0d9488" />
+  <meta name="author" content="Nguyễn Thành Đạt LVg2" />
+  <meta property="og:title" content="English Listening Studio | by Nguyễn Thành Đạt LVg2" />
+  <meta property="og:description" content="Trang web tạo audio bài nghe tiếng Anh đa Part, 10 nhạc dạo mở đầu 5–8s, xuất MP3 gọn nhẹ." />
+  <meta property="og:type" content="website" />
+  <!-- <meta property="og:image" content="./logo.png" /> -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ecfeff;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --primary: #0d9488;
+      --primary-hover: #0f766e;
+      --accent: #0284c7;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; }
+    @keyframes coolDrift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes headerWave {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(125deg, #e0f2fe 0%, #ccfbf1 22%, #ecfccb 44%, #fef9c3 64%, #dcfce7 82%, #e0f7fa 100%);
+      background-size: 360% 360%;
+      animation: coolDrift 20s ease infinite;
+      color: var(--text);
+      margin: 0;
+    }
+    .glass-header {
+      background: linear-gradient(115deg, #0c4a6e 0%, #0284c7 26%, #0d9488 52%, #059669 78%, #d97706 100%);
+      background-size: 300% 300%;
+      animation: headerWave 16s ease infinite;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 1.15rem;
+      box-shadow: 0 10px 28px -10px rgba(13, 148, 136, 0.14), 0 4px 12px -4px rgba(15, 23, 42, 0.05);
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+    }
+    .card:hover {
+      box-shadow: 0 16px 34px -12px rgba(2, 132, 199, 0.18), 0 6px 16px -6px rgba(15, 23, 42, 0.06);
+    }
+    .card-teal {
+      border-top: 4px solid #0d9488;
+      background: linear-gradient(180deg, rgba(204, 251, 241, 0.65) 0%, rgba(255, 255, 255, 0.96) 26%);
+    }
+    .card-ocean {
+      border-top: 4px solid #0284c7;
+      background: linear-gradient(180deg, rgba(224, 242, 254, 0.72) 0%, rgba(255, 255, 255, 0.96) 26%);
+    }
+    .card-sky {
+      border-top: 4px solid #f59e0b;
+      background: linear-gradient(180deg, rgba(254, 243, 199, 0.68) 0%, rgba(255, 255, 255, 0.96) 26%);
+    }
+    .card-emerald {
+      border-top: 4px solid #10b981;
+      background: linear-gradient(180deg, rgba(209, 250, 229, 0.68) 0%, rgba(255, 255, 255, 0.96) 26%);
+    }
+    .player-panel {
+      background: linear-gradient(145deg, #0b2942 0%, #0e4f68 35%, #115e59 70%, #064e3b 100%);
+      background-size: 260% 260%;
+      animation: headerWave 15s ease infinite;
+      border: 1px solid rgba(153, 246, 228, 0.25);
+      box-shadow: 0 22px 44px -14px rgba(15, 76, 129, 0.42);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 0.6rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    input[type="range"] {
+      accent-color: #0d9488;
+    }
+    /* Interactive scrubbable progress bar */
+    #progress-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    #progress-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #fef08a;
+      border: 2px solid #0d9488;
+      box-shadow: 0 0 8px rgba(45, 212, 191, 0.75);
+      transition: transform 0.15s ease;
+    }
+    #progress-slider:hover::-webkit-slider-thumb {
+      transform: scale(1.22);
+    }
+    #progress-slider::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #fef08a;
+      border: 2px solid #0d9488;
+      box-shadow: 0 0 8px rgba(45, 212, 191, 0.75);
+      transition: transform 0.15s ease;
+    }
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #cbd5e1;
+      border-radius: 9999px;
+      transition: 0.2s;
+    }
+    .toggle-slider::before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      border-radius: 50%;
+      transition: 0.2s;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+    .toggle-switch input:checked + .toggle-slider {
+      background-color: #0d9488;
+    }
+    .toggle-switch input:checked + .toggle-slider::before {
+      transform: translateX(20px);
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .eq-bar {
+      width: 5px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #a7f3d0 0%, #2dd4bf 52%, #0284c7 100%);
+      box-shadow: 0 0 8px rgba(45, 212, 191, 0.4);
+      transition: height 0.14s ease;
+    }
+    .eq-bar:nth-child(3n+1) {
+      background: linear-gradient(180deg, #bae6fd 0%, #38bdf8 55%, #0d9488 100%);
+    }
+    .eq-bar:nth-child(3n+2) {
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 52%, #10b981 100%);
+    }
+    .toast-enter {
+      animation: slideUp 0.25s ease-out;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(16px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .pulse-ring {
+      animation: pulseRing 1.8s infinite;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55); }
+      70% { box-shadow: 0 0 0 12px rgba(56, 189, 248, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+    }
+    .line-active {
+      background: linear-gradient(90deg, rgba(13, 148, 136, 0.12), rgba(2, 132, 199, 0.08));
+      border-color: #0d9488 !important;
+      transform: translateX(3px);
+    }
+    .bubble-item {
+      transition: all 0.2s ease;
+    }
+    .part-tab-active {
+      background: linear-gradient(120deg, #0284c7 0%, #0d9488 55%, #059669 100%);
+      background-size: 200% 200%;
+      animation: headerWave 8s ease infinite;
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px -4px rgba(13, 148, 136, 0.4);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="glass-header text-white sticky top-0 z-30 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Logo chính của web (khi đưa lên GitHub có thể thay bằng <img src="./logo.png" ... />) -->
+        <div class="w-11 h-11 rounded-2xl bg-white/95 p-0.5 flex items-center justify-center border border-white/60 shadow-lg shrink-0 overflow-hidden">
+          <svg viewBox="0 0 64 64" class="w-full h-full rounded-[13px]" aria-label="English Listening Studio Logo">
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0284c7" />
+                <stop offset="55%" stop-color="#0d9488" />
+                <stop offset="100%" stop-color="#f59e0b" />
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="14" fill="url(#logoGrad)" />
+            <path d="M18 35v-3a14 14 0 0 1 28 0v3" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" />
+            <rect x="14" y="33" width="9" height="15" rx="4" fill="#ffffff" />
+            <rect x="41" y="33" width="9" height="15" rx="4" fill="#ffffff" />
+            <path d="M28 40v-5M32 43V32M36 40v-5" stroke="#fef08a" stroke-width="3" stroke-linecap="round" />
+          </svg>
+          <!-- <img src="./logo.png" alt="English Listening Studio" class="w-full h-full object-cover rounded-[13px]" /> -->
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight truncate">ENGLISH LISTENING STUDIO</h1>
+          </div>
+          <p class="text-[11px] sm:text-xs text-sky-100/85 truncate">by Nguyễn Thành Đạt LVg2</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="btn-voice-status" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/20 border border-white/15 transition">
+          <span class="w-2 h-2 rounded-full bg-emerald-400" id="voice-dot"></span>
+          <span id="voice-count-label">Đang quét giọng...</span>
+        </button>
+        <button id="btn-open-ai-voice" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-400/20 hover:bg-amber-400/30 text-amber-100 border border-amber-300/40 transition">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300"></i>
+          <span>Giọng AI Cambridge</span>
+        </button>
+        <button id="btn-open-guide" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-400/20 hover:bg-sky-400/30 text-sky-100 border border-sky-300/30 transition">
+          <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+          <span>Hướng dẫn</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Compact Stepper -->
+    <div class="bg-black/20 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 sm:gap-4 overflow-x-auto text-xs">
+        <a href="#parts-bar" class="inline-flex items-center gap-1.5 text-sky-200 hover:text-white whitespace-nowrap font-medium">
+          <span class="w-5 h-5 rounded-full bg-sky-500/30 flex items-center justify-center text-[10px] font-bold">0</span>
+          Quản lý Part & Nhạc dạo
+        </a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-sky-300/50 shrink-0"></i>
+        <a href="#step-1" class="inline-flex items-center gap-1.5 text-sky-100/80 hover:text-white whitespace-nowrap font-medium">
+          <span class="w-5 h-5 rounded-full bg-white/15 flex items-center justify-center text-[10px] font-bold">1</span>
+          Lời giới thiệu
+        </a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-sky-300/50 shrink-0"></i>
+        <a href="#step-2" class="inline-flex items-center gap-1.5 text-sky-100/80 hover:text-white whitespace-nowrap font-medium">
+          <span class="w-5 h-5 rounded-full bg-white/15 flex items-center justify-center text-[10px] font-bold">2</span>
+          Kịch bản
+        </a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-sky-300/50 shrink-0"></i>
+        <a href="#step-3" class="inline-flex items-center gap-1.5 text-sky-100/80 hover:text-white whitespace-nowrap font-medium">
+          <span class="w-5 h-5 rounded-full bg-white/15 flex items-center justify-center text-[10px] font-bold">3</span>
+          Phân vai & Giọng
+        </a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-sky-300/50 shrink-0"></i>
+        <a href="#studio-player" class="inline-flex items-center gap-1.5 text-sky-100/80 hover:text-white whitespace-nowrap font-medium">
+          <span class="w-5 h-5 rounded-full bg-white/15 flex items-center justify-center text-[10px] font-bold">4</span>
+          Phát & Xuất MP3
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 lg:py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- Left Column: Setup Steps -->
+      <div class="lg:col-span-8 space-y-5">
+
+        <!-- MULTI-PART & INTRO MUSIC BAR -->
+        <section id="parts-bar" class="card card-teal p-4 sm:p-5 scroll-mt-28">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="step-badge bg-gradient-to-br from-teal-500 to-emerald-500 text-white shadow-sm"><i data-lucide="layers" class="w-4 h-4"></i></span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-slate-900">Cấu trúc bài nghe (Nhiều Part) & Nhạc dạo mở đầu</h2>
+                <p class="text-xs text-slate-500">Ghép nhiều Part (Part 1, Part 2...) thành 1 file MP3 duy nhất, có nhạc dạo 5–8 giây trước câu dẫn.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <button id="btn-add-part" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 text-white shadow-md transition">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                Thêm Part
+              </button>
+              <button id="btn-dup-part" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition" title="Nhân bản Part hiện tại">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                Nhân bản
+              </button>
+              <button id="btn-del-part" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/70 transition" title="Xóa Part hiện tại">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Part Tabs -->
+          <div id="part-tabs" class="flex items-center gap-2 overflow-x-auto pb-2 mb-3 custom-scroll"></div>
+
+          <!-- Part Rename & Inter-part pause -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-4 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+            <div class="sm:col-span-5">
+              <label for="part-name-input" class="block text-[11px] font-semibold text-slate-600 mb-1">Tên Part đang chọn</label>
+              <input id="part-name-input" type="text" class="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:border-sky-500 outline-none" placeholder="VD: Part 1 - True/False" />
+            </div>
+            <div class="sm:col-span-3">
+              <label for="inter-part-pause" class="block text-[11px] font-semibold text-slate-600 mb-1">Nghỉ giữa các Part (s)</label>
+              <input id="inter-part-pause" type="number" min="1" max="20" step="1" value="5" class="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:border-sky-500 outline-none" />
+            </div>
+            <div class="sm:col-span-4 flex items-end">
+              <label class="w-full inline-flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-white border border-slate-200 cursor-pointer select-none">
+                <span class="text-[11px] font-semibold text-slate-700">Phát/xuất tất cả Part</span>
+                <span class="toggle-switch scale-90">
+                  <input type="checkbox" id="chk-all-parts" checked />
+                  <span class="toggle-slider"></span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Intro Music Selector (10 tracks, 5-8s) -->
+          <div class="rounded-xl bg-gradient-to-r from-teal-50 via-cyan-50 to-emerald-50 border border-teal-200/80 p-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2">
+                <i data-lucide="music" class="w-4 h-4 text-sky-600"></i>
+                <span class="text-xs font-bold text-sky-950">Nhạc dạo mở đầu (10 bản • 5–8 giây)</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-white text-sky-600 border border-sky-200 font-semibold">Trước câu dẫn</span>
+              </div>
+              <label class="inline-flex items-center gap-2 text-[11px] font-semibold text-sky-800 cursor-pointer">
+                <input type="checkbox" id="chk-music-each-part" class="rounded accent-sky-600" />
+                <span>Chèn nhạc dạo đầu mỗi Part</span>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+              <div class="sm:col-span-6">
+                <select id="intro-music-select" class="w-full rounded-lg border border-sky-200 bg-white px-2.5 py-2 text-xs font-medium text-slate-800 focus:border-sky-500 outline-none"></select>
+              </div>
+              <div class="sm:col-span-3 flex items-center gap-2">
+                <i data-lucide="volume-1" class="w-3.5 h-3.5 text-sky-500 shrink-0"></i>
+                <input id="music-volume" type="range" min="15" max="100" step="5" value="65" class="w-full" />
+                <span id="music-volume-val" class="text-[11px] font-bold text-sky-700 w-8 text-right">65%</span>
+              </div>
+              <div class="sm:col-span-3 flex items-center gap-1.5">
+                <button id="btn-preview-music" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition">
+                  <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                  <span>Nghe dạo</span>
+                </button>
+                <button id="btn-stop-music" type="button" title="Dừng nhạc" class="p-2 rounded-lg bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-sky-200 transition">
+                  <i data-lucide="square" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 1: Intro & Exam Instructions -->
+        <section id="step-1" class="card card-ocean p-4 sm:p-5 scroll-mt-28">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="step-badge bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-sm">1</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-slate-900">Lời giới thiệu & nhiệm vụ bài nghe <span id="step1-part-tag" class="text-xs font-semibold text-sky-600">(Part 1)</span></h2>
+                <p class="text-xs text-slate-500">Chỉ đọc <strong>1 lần ở đầu bài</strong>. Lần nghe 2 sẽ <strong>không lặp lại câu dẫn</strong> này.</p>
+              </div>
+            </div>
+            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+              <span class="text-xs font-semibold text-slate-700">Đọc lời giới thiệu</span>
+              <span class="toggle-switch">
+                <input type="checkbox" id="chk-intro" checked />
+                <span class="toggle-slider"></span>
+              </span>
+            </label>
+          </div>
+
+          <div id="intro-body" class="space-y-4">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <label for="intro-text" class="text-xs font-semibold text-slate-600">Nội dung lời dẫn (Lần 1)</label>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] text-slate-400">Mẫu nhanh:</span>
+                  <button type="button" data-intro-tpl="tf" class="px-2.5 py-0.5 text-[11px] rounded-full bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-semibold transition">True/False</button>
+                  <button type="button" data-intro-tpl="mcq" class="px-2.5 py-0.5 text-[11px] rounded-full bg-sky-100 hover:bg-sky-200 text-sky-800 font-semibold transition">Trắc nghiệm</button>
+                  <button type="button" data-intro-tpl="gap" class="px-2.5 py-0.5 text-[11px] rounded-full bg-amber-100 hover:bg-amber-200 text-amber-800 font-semibold transition">Điền từ</button>
+                </div>
+              </div>
+              <textarea id="intro-text" rows="3" class="w-full rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-200 p-3 text-sm text-slate-800 outline-none transition resize-y" placeholder="Nhập lời giới thiệu tiếng Anh trước bài nghe..."></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+              <div class="sm:col-span-6">
+                <label for="narrator-voice" class="block text-xs font-semibold text-slate-600 mb-1">Giọng dẫn trung lập</label>
+                <div class="flex items-center gap-1.5">
+                  <select id="narrator-voice" class="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs sm:text-sm text-slate-800 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none"></select>
+                  <button id="btn-test-narrator" type="button" title="Nghe thử giọng dẫn" class="shrink-0 p-2 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-600 border border-sky-200/70 transition">
+                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="sm:col-span-3">
+                <label for="narrator-rate" class="block text-xs font-semibold text-slate-600 mb-1">Tốc độ (%)</label>
+                <input id="narrator-rate" type="number" min="-40" max="40" step="5" value="-5" class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none" />
+              </div>
+              <div class="sm:col-span-3">
+                <label for="intro-pause" class="block text-xs font-semibold text-slate-600 mb-1">Nghỉ sau dẫn (s)</label>
+                <input id="intro-pause" type="number" min="0" max="20" step="1" value="5" class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none" />
+              </div>
+            </div>
+
+            <!-- Second listen config -->
+            <div class="rounded-xl bg-amber-50/75 border border-amber-200/80 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="toggle-switch">
+                  <input type="checkbox" id="chk-twice" checked />
+                  <span class="toggle-slider"></span>
+                </span>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-amber-950">Phát bài nghe 2 lần (Không kèm câu dẫn ở lần 2)</div>
+                  <div class="text-[11px] text-amber-800/85">Lần 2 chỉ đọc nội dung kịch bản (hoặc thêm câu báo ngắn nếu bật ô bên phải)</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-900 cursor-pointer" title="Nếu bỏ chọn sẽ phát lại nội dung ngay sau thời gian nghỉ">
+                  <input type="checkbox" id="chk-transition" checked class="rounded accent-sky-600" />
+                  <span>Câu báo:</span>
+                </label>
+                <input id="transition-text" type="text" value="Now, listen again." class="w-40 rounded-lg border border-amber-200 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:border-sky-500 outline-none" aria-label="Câu chuyển tiếp" />
+                <div class="inline-flex items-center gap-1 text-[11px] text-amber-900 bg-white border border-amber-200 rounded-lg px-2 py-1">
+                  <span>Nghỉ</span>
+                  <input id="between-pause" type="number" min="1" max="15" value="4" class="w-10 text-center font-semibold outline-none" />
+                  <span>s</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 2: Script Editor -->
+        <section id="step-2" class="card card-sky p-4 sm:p-5 scroll-mt-28">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="step-badge bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-sm">2</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-slate-900">Kịch bản bài nghe <span id="step2-part-tag" class="text-xs font-semibold text-amber-600">(Part 1)</span></h2>
+                <p class="text-xs text-slate-500">Mỗi lượt định dạng <code class="px-1 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold">Tên: lời thoại</code> (hỗ trợ cả độc thoại hoặc hội thoại)</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="file-input" type="file" accept=".txt,.docx,.json" class="hidden" />
+              <button id="btn-import-file" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 shadow-sm transition">
+                <i data-lucide="folder-open" class="w-3.5 h-3.5 text-sky-600"></i>
+                Mở TXT / DOCX
+              </button>
+              <div class="relative">
+                <select id="preset-select" class="rounded-lg text-xs font-semibold bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 px-2.5 py-1.5 outline-none cursor-pointer transition" aria-label="Chọn bài mẫu">
+                  <option value="">Bài mẫu có sẵn...</option>
+                  <option value="family">Peter & Linda (Family Life)</option>
+                  <option value="edison">Bài mẫu Edison (Độc thoại)</option>
+                  <option value="environment">Green Living (Hội thoại 3 người)</option>
+                  <option value="travel">Weekend Trip (Du lịch)</option>
+                  <option value="full_exam">Đề thi mẫu đủ 2 Part</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- View mode tabs -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200/80">
+              <button type="button" id="tab-edit" class="px-3 py-1 rounded-md text-xs font-semibold bg-white text-sky-700 shadow-sm transition">Soạn thảo</button>
+              <button type="button" id="tab-preview" class="px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Xem bong bóng thoại</button>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] font-medium text-slate-500">
+              <span id="stat-lines" class="inline-flex items-center gap-1"><i data-lucide="message-square" class="w-3.5 h-3.5"></i> 0 lượt</span>
+              <span id="stat-words" class="inline-flex items-center gap-1"><i data-lucide="file-text" class="w-3.5 h-3.5"></i> 0 từ</span>
+              <span id="stat-duration" class="inline-flex items-center gap-1 text-sky-600 font-semibold"><i data-lucide="clock" class="w-3.5 h-3.5"></i> ~0:00</span>
+            </div>
+          </div>
+
+          <!-- Textarea mode -->
+          <div id="script-edit-wrap">
+            <textarea id="script-input" rows="8" class="w-full rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-200 p-3.5 text-sm leading-relaxed text-slate-800 outline-none transition resize-y font-normal" placeholder="Peter: Hi, Linda! What do you usually do to help your parents at home?&#10;&#10;Linda: I usually do the laundry and wash the dishes after dinner."></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-2">
+              <p class="text-[11px] text-slate-400">Mẹo: Nhấn nút <strong>Xem bong bóng thoại</strong> để nghe thử nhanh từng câu riêng lẻ.</p>
+              <div class="flex items-center gap-2">
+                <button id="btn-format-script" type="button" class="text-[11px] font-semibold text-sky-600 hover:text-sky-800 transition">Chuẩn hóa khoảng dòng</button>
+                <span class="text-slate-300">|</span>
+                <button id="btn-clear-script" type="button" class="text-[11px] font-semibold text-rose-500 hover:text-rose-700 transition">Xóa trắng</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Preview bubble mode -->
+          <div id="script-preview-wrap" class="hidden space-y-2 max-h-96 overflow-y-auto custom-scroll p-2 rounded-xl bg-slate-50 border border-slate-200/80"></div>
+        </section>
+
+        <!-- STEP 3: Speaker & Voice Assignment -->
+        <section id="step-3" class="card card-emerald p-4 sm:p-5 scroll-mt-28">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="step-badge bg-gradient-to-br from-emerald-500 to-teal-500 text-white shadow-sm">3</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-slate-900">Phân vai và giọng đọc <span class="text-xs font-semibold text-emerald-600">(Chỉ giọng AI độc lập, không trùng)</span></h2>
+                <p class="text-xs text-slate-500">Tự động nhận diện nhân vật • Đầy đủ giọng Anh, Mỹ, Úc, Canada, Ireland, New Zealand</p>
+              </div>
+            </div>
+            <button id="btn-auto-assign" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              Tự động phối giọng Nam/Nữ
+            </button>
+          </div>
+
+          <!-- Natural AI Voice Status Banner -->
+          <div id="natural-voice-banner" class="hidden"></div>
+
+          <!-- Global pause control -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+            <div class="flex items-center gap-2 text-xs font-semibold text-slate-700">
+              <i data-lucide="timer" class="w-4 h-4 text-slate-500"></i>
+              <span>Nghỉ giữa các lượt thoại (mặc định):</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="turn-pause" type="range" min="0.2" max="3" step="0.1" value="0.8" class="w-28 sm:w-36" />
+              <span id="turn-pause-val" class="text-xs font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md min-w-[3.2rem] text-center">0.8 s</span>
+            </div>
+          </div>
+
+          <!-- Character Cards List -->
+          <div id="speakers-list" class="space-y-3"></div>
+        </section>
+      </div>
+
+      <!-- Right Column: Sticky Player & Export Console -->
+      <div class="lg:col-span-4 lg:sticky lg:top-[6.75rem] space-y-4">
+
+        <section id="studio-player" class="player-panel rounded-2xl p-5 text-white scroll-mt-28">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-500" id="status-dot"></span>
+              <span id="status-text" class="text-xs font-semibold uppercase tracking-wider text-slate-300">Sẵn sàng</span>
+            </div>
+            <span id="phase-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/10 text-sky-200 border border-white/10">Chờ phát</span>
+          </div>
+
+          <!-- Equalizer Visual -->
+          <div class="rounded-xl bg-black/30 border border-white/10 p-4 mb-4">
+            <div class="flex items-end justify-center gap-1.5 h-16 mb-3" id="eq-container"></div>
+            <div class="text-center min-h-[3.5rem] flex flex-col justify-center">
+              <div id="now-speaker" class="text-xs font-bold text-sky-300 uppercase tracking-wide mb-0.5">English Listening Studio</div>
+              <div id="now-line" class="text-xs text-slate-200/90 line-clamp-2 leading-relaxed">Nhấn nút Phát để nghe nhạc dạo, câu dẫn và toàn bộ các Part đã thiết lập.</div>
+            </div>
+          </div>
+
+          <!-- Interactive Progress / Seek Bar -->
+          <div class="mb-4">
+            <div class="relative flex items-center h-5 group" title="Kéo hoặc nhấn để tua đến bất kỳ đoạn nào">
+              <div class="absolute inset-x-0 h-2 rounded-full bg-white/15 overflow-hidden pointer-events-none">
+                <div id="progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-teal-300 to-amber-300 transition-all duration-150" style="width: 0%;"></div>
+              </div>
+              <input id="progress-slider" type="range" min="0" max="0" step="1" value="0" aria-label="Thanh tua bài nghe" class="relative z-10 w-full h-5 m-0" />
+            </div>
+            <div class="flex items-center justify-between mt-1 text-[11px] text-slate-300/90">
+              <span id="progress-step">Bước 0 / 0</span>
+              <span id="total-est-duration" class="text-cyan-200 font-semibold">Tổng: ~0:00</span>
+              <span id="progress-pct">0%</span>
+            </div>
+          </div>
+
+          <!-- Transport Controls -->
+          <div class="flex items-center justify-center gap-3 mb-4">
+            <button id="btn-prev" type="button" title="Câu trước" class="p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition disabled:opacity-40">
+              <i data-lucide="skip-back" class="w-4 h-4"></i>
+            </button>
+            <button id="btn-play" type="button" title="Phát / Tạm dừng" class="w-14 h-14 rounded-full bg-gradient-to-tr from-cyan-400 via-teal-400 to-emerald-400 hover:from-cyan-300 hover:via-teal-300 hover:to-emerald-300 text-white shadow-lg flex items-center justify-center transition transform active:scale-95">
+              <i data-lucide="play" class="w-6 h-6 ml-0.5" id="play-icon"></i>
+            </button>
+            <button id="btn-stop" type="button" title="Dừng hẳn" class="p-2.5 rounded-full bg-white/10 hover:bg-rose-500/80 text-white transition">
+              <i data-lucide="square" class="w-4 h-4"></i>
+            </button>
+            <button id="btn-next" type="button" title="Câu tiếp" class="p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition disabled:opacity-40">
+              <i data-lucide="skip-forward" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Chime option -->
+          <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 border border-white/10 mb-3">
+            <label for="chk-chime" class="flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+              <i data-lucide="bell" class="w-3.5 h-3.5 text-amber-300"></i>
+              Chuông báo chuyển phần (Beep)
+            </label>
+            <span class="toggle-switch scale-90">
+              <input type="checkbox" id="chk-chime" checked />
+              <span class="toggle-slider"></span>
+            </span>
+          </div>
+
+          <!-- MP3 Quality / Size Selector -->
+          <div class="px-3 py-2.5 rounded-xl bg-white/5 border border-white/10 mb-4 space-y-1.5">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-300 font-semibold flex items-center gap-1.5">
+                <i data-lucide="gauge" class="w-3.5 h-3.5 text-emerald-400"></i>
+                Chất lượng & dung lượng MP3
+              </span>
+              <span id="est-mp3-size" class="text-emerald-300 font-bold">~0.5 MB</span>
+            </div>
+            <select id="mp3-bitrate" class="w-full rounded-lg bg-slate-900/80 border border-white/15 text-slate-100 text-xs px-2.5 py-1.5 outline-none focus:border-sky-400">
+              <option value="48">Siêu nhẹ — 48 kbps Mono (~0.36 MB/phút)</option>
+              <option value="64" selected>Tối ưu đề thi — 64 kbps Mono (~0.48 MB/phút)</option>
+              <option value="96">Rõ nét cao — 96 kbps Mono (~0.72 MB/phút)</option>
+            </select>
+          </div>
+
+          <!-- Encoding Progress Banner (hidden by default) -->
+          <div id="encode-status" class="hidden mb-3 px-3 py-2 rounded-xl bg-sky-500/20 border border-sky-400/40 text-xs text-sky-100 flex items-center gap-2">
+            <i data-lucide="loader-2" class="w-4 h-4 animate-spin shrink-0"></i>
+            <span id="encode-status-text">Đang nén file MP3 tốc độ cao...</span>
+          </div>
+
+          <!-- Generated Status Badge -->
+          <div id="generated-summary" class="hidden mb-3 px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-[11px] text-emerald-100 flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 font-semibold">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+              <span id="generated-summary-text">Đã tạo bài nghe sẵn sàng</span>
+            </span>
+            <span class="px-1.5 py-0.5 rounded bg-emerald-400/20 text-emerald-200 font-bold text-[10px]">Sẵn sàng</span>
+          </div>
+
+          <!-- Simplified Actions: 1. Generate & Preview -> 2. Export MP3 -->
+          <div class="space-y-2.5">
+            <button id="btn-generate-preview" type="button" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-500 hover:from-sky-400 hover:via-cyan-400 hover:to-teal-400 text-white font-bold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 transition transform active:scale-[0.98]">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>TẠO BÀI NGHE & NGHE THỬ</span>
+            </button>
+            <button id="btn-export-mp3-tab" type="button" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-500 to-lime-500 hover:from-emerald-400 hover:via-teal-400 hover:to-lime-400 text-white font-bold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 transition transform active:scale-[0.98]">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>XUẤT FILE MP3</span>
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Guide Modal -->
+  <div id="guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-teal-600 to-sky-500 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2 font-bold text-sm">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          Hướng dẫn phiên bản V3.0 (Đa Part & Xuất MP3)
+        </div>
+        <button id="btn-close-guide" type="button" class="p-1 rounded-lg hover:bg-white/20 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed max-h-[70vh] overflow-y-auto custom-scroll">
+        <div class="flex gap-3">
+          <span class="step-badge bg-gradient-to-br from-teal-500 to-emerald-500 text-white shadow-sm">0</span>
+          <p><strong>Đa Part & 10 nhạc dạo:</strong> Nhấn <strong>+ Thêm Part</strong> để soạn Part 1, Part 2, Part 3... Chọn 1 trong 10 bản nhạc dạo (5–8 giây) để mở đầu trước khi đọc câu dẫn. Nhạc dạo sẽ tự động phát mở đầu trước khi đọc câu dẫn.</p>
+        </div>
+        <div class="flex gap-3">
+          <span class="step-badge bg-amber-100 text-amber-700">1</span>
+          <p><strong>Không lặp câu dẫn lần 2:</strong> Lời giới thiệu ở Bước 1 chỉ đọc ở <strong>Lần nghe 1</strong>. Khi chuyển sang Lần nghe 2, hệ thống sẽ <em>không lặp lại câu dẫn</em> mà chỉ đọc câu báo ngắn (VD: <em>Now, listen again.</em>, có thể tắt) rồi vào thẳng nội dung bài nghe.</p>
+        </div>
+        <div class="flex gap-3">
+          <span class="step-badge bg-gradient-to-br from-emerald-500 to-teal-500 text-white shadow-sm">2</span>
+          <p><strong>30 giọng đọc (15 Nam + 15 Nữ):</strong> Tích hợp sẵn 15 giọng Nam và 15 giọng Nữ đủ giọng Anh, Mỹ, Úc, Canada, Ireland, New Zealand. Khi nghe trực tiếp trên trình duyệt, app tự ghép giọng hệ thống gần nhất và biến thiên nhẹ cao độ để phân biệt từng vai.</p>
+        </div>
+        <div class="flex gap-3">
+          <span class="step-badge bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-sm">3</span>
+          <p><strong>Tạo, nghe thử &amp; Xuất file MP3:</strong> Nhấn <strong>Tạo bài nghe &amp; Nghe thử</strong> để hệ thống ghép toàn bộ các Part (nhạc dạo, lời dẫn lần 1, hội thoại 2 lần không lặp câu dẫn). Khi nghe thử xong và ưng ý, nhấn <strong>Xuất file MP3</strong> để chọn chia sẻ âm thanh tab hiện tại và tự động nén thành file <code class="bg-slate-100 px-1 rounded">.mp3</code> (Mono 48/64/96 kbps) gọn nhẹ.</p>
+        </div>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+        <button id="btn-ok-guide" type="button" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition">Đã hiểu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cambridge AI Voice Modal -->
+  <div id="ai-voice-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-teal-600 via-cyan-600 to-sky-600 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2 font-bold text-sm">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          Nâng cấp giọng đọc chuẩn Cambridge như người thật
+        </div>
+        <button id="btn-close-ai-modal" type="button" class="p-1 rounded-lg hover:bg-white/20 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed max-h-[75vh] overflow-y-auto custom-scroll">
+        <div class="rounded-xl bg-sky-50 border border-sky-200 p-3.5 space-y-2.5">
+          <div class="font-bold text-sky-950 flex items-center gap-1.5">
+            <i data-lucide="globe" class="w-4 h-4 text-sky-600"></i>
+            Dùng giọng AI Người thật trên MỌI trình duyệt (Chrome, Cốc Cốc, Firefox, Safari, Edge, điện thoại)
+          </div>
+          <p class="text-xs text-sky-900/90 leading-relaxed">
+            Để giọng đọc tự nhiên như người thật <strong>bất kể mở bằng trình duyệt nào</strong> (và xuất MP3 trực tiếp không cần ghi âm tab), hãy bật chế độ <strong>OpenAI TTS</strong> bằng API Key cá nhân (chỉ lưu riêng trên máy thầy/cô, không gửi đi đâu khác).
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <label class="flex items-center gap-2 px-3 py-2 rounded-lg bg-white border border-sky-200 cursor-pointer text-xs font-semibold text-slate-700">
+              <input type="radio" name="ai-mode-radio" value="browser" class="accent-teal-600" />
+              <span>Miễn phí (Giọng trình duyệt)</span>
+            </label>
+            <label class="flex items-center gap-2 px-3 py-2 rounded-lg bg-white border border-emerald-300 cursor-pointer text-xs font-semibold text-emerald-800">
+              <input type="radio" name="ai-mode-radio" value="openai" class="accent-emerald-600" />
+              <span>AI Người thật (Mọi trình duyệt)</span>
+            </label>
+          </div>
+          <div id="openai-key-wrap" class="hidden space-y-1.5 pt-1">
+            <label for="openai-api-key" class="block text-[11px] font-semibold text-slate-600">OpenAI API Key (bắt đầu bằng sk-...)</label>
+            <div class="flex gap-2">
+              <input id="openai-api-key" type="password" placeholder="sk-..." class="flex-1 rounded-lg border border-sky-200 bg-white px-3 py-1.5 text-xs outline-none focus:border-teal-500" />
+              <button id="btn-save-ai-key" type="button" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold transition">Lưu &amp; Áp dụng</button>
+            </div>
+            <p class="text-[11px] text-slate-500">Kích hoạt ngay <strong>10 giọng AI độc lập</strong>: <em>Nova, Shimmer, Coral, Sage, Ballad</em> (Nữ) &amp; <em>Onyx, Echo, Fable, Ash, Alloy</em> (Nam).</p>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5">
+          <div class="font-bold text-emerald-900 mb-1 flex items-center gap-1.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+            Dùng miễn phí không cần API Key
+          </div>
+          <p class="text-xs text-emerald-800/90 leading-relaxed">
+            Do Chrome/Firefox không tích hợp sẵn kho giọng Neural miễn phí, khi không dùng API Key thì mở trên <strong>Microsoft Edge</strong> sẽ cho nhiều giọng AI Tự nhiên nhất miễn phí. Khi bật <strong>OpenAI TTS</strong> ở trên, <strong>mọi trình duyệt đều nghe hay như nhau</strong>.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-sky-50/70 border border-sky-200 p-3.5 space-y-2.5">
+          <div class="font-bold text-sky-950 flex items-center gap-1.5">
+            <i data-lucide="sliders" class="w-4 h-4 text-sky-600"></i>
+            Tối ưu ngắt nghỉ tự nhiên chuẩn Cambridge
+          </div>
+          <label class="flex items-center justify-between gap-3 cursor-pointer">
+            <span class="text-xs text-sky-900">Tự động tách câu và thêm nhịp lấy hơi ngắn (0.26s) giữa các câu, lọc ấm giọng khi xuất MP3</span>
+            <span class="toggle-switch scale-90">
+              <input type="checkbox" id="chk-natural-prosody" checked />
+              <span class="toggle-slider"></span>
+            </span>
+          </label>
+        </div>
+
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2">
+          <div class="font-bold text-slate-900 text-xs">Các giọng chuẩn Cambridge mới đã cập nhật:</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
+            <div class="px-2 py-1 rounded bg-white border border-cyan-100 text-cyan-800"><strong>Nữ Anh (RP):</strong> Sonia, Libby, Maisie, Hollie, Bella, Abbi</div>
+            <div class="px-2 py-1 rounded bg-white border border-sky-100 text-sky-800"><strong>Nam Anh (RP):</strong> Ryan, Thomas, Oliver, Alfie, Elliot, Ethan</div>
+            <div class="px-2 py-1 rounded bg-white border border-cyan-100 text-cyan-800"><strong>Nữ Quốc tế:</strong> Jenny, Aria, Ava, Emma, Cora, Natasha, Clara, Emily, Molly</div>
+            <div class="px-2 py-1 rounded bg-white border border-sky-100 text-sky-800"><strong>Nam Quốc tế:</strong> Guy, Andrew, Davis, Brian, Christopher, Eric, Steffan, William, Liam, Connor, Mitchell</div>
+          </div>
+        </div>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+        <button id="btn-ok-ai-modal" type="button" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  <script>
+    // =========================================================================
+    // 1. CURATED 30 VOICES CATALOG (15 FEMALE + 15 MALE)
+    // =========================================================================
+    // REAL HUMAN-LIKE STUDIO VOICES (Work identically on Chrome, Firefox, Safari, Cốc Cốc, Edge, Mobile)
+    const STUDIO_AI_VOICES = [
+      { id: "openai::nova", apiVoice: "nova", shortName: "Nova", style: "Tươi sáng, rõ nét", gender: "female", accent: "US", accentLabel: "Quốc tế", label: "✨ AI Người thật • Nữ (Nova - Tươi sáng, rõ nét)" },
+      { id: "openai::shimmer", apiVoice: "shimmer", shortName: "Shimmer", style: "Dịu dàng, ấm áp", gender: "female", accent: "US", accentLabel: "Quốc tế", label: "✨ AI Người thật • Nữ (Shimmer - Dịu dàng, ấm áp)" },
+      { id: "openai::coral", apiVoice: "coral", shortName: "Coral", style: "Tự nhiên, sinh động", gender: "female", accent: "US", accentLabel: "Quốc tế", label: "✨ AI Người thật • Nữ (Coral - Tự nhiên, sinh động)" },
+      { id: "openai::sage", apiVoice: "sage", shortName: "Sage", style: "Điềm tĩnh, chuẩn thi", gender: "female", accent: "UK", accentLabel: "Cambridge", label: "✨ AI Người thật • Nữ (Sage - Điềm tĩnh, chuẩn thi)" },
+      { id: "openai::ballad", apiVoice: "ballad", shortName: "Ballad", style: "Biểu cảm, truyền cảm", gender: "female", accent: "UK", accentLabel: "Cambridge", label: "✨ AI Người thật • Nữ (Ballad - Biểu cảm, truyền cảm)" },
+      { id: "openai::onyx", apiVoice: "onyx", shortName: "Onyx", style: "Trầm ấm, phát thanh", gender: "male", accent: "US", accentLabel: "Quốc tế", label: "✨ AI Người thật • Nam (Onyx - Trầm ấm, phát thanh)" },
+      { id: "openai::echo", apiVoice: "echo", shortName: "Echo", style: "Rõ ràng, tự nhiên", gender: "male", accent: "US", accentLabel: "Quốc tế", label: "✨ AI Người thật • Nam (Echo - Rõ ràng, tự nhiên)" },
+      { id: "openai::fable", apiVoice: "fable", shortName: "Fable", style: "Anh/Cambridge kể chuyện", gender: "male", accent: "UK", accentLabel: "Cambridge", label: "✨ AI Người thật • Nam (Fable - Anh/Cambridge)" },
+      { id: "openai::ash", apiVoice: "ash", shortName: "Ash", style: "Hiện đại, thân thiện", gender: "male", accent: "US", accentLabel: "Quốc tế", label: "✨ AI Người thật • Nam (Ash - Hiện đại, thân thiện)" },
+      { id: "openai::alloy", apiVoice: "alloy", shortName: "Alloy", style: "Trung tính, dễ nghe", gender: "male", accent: "US", accentLabel: "Quốc tế", label: "✨ AI Người thật • Trung tính (Alloy - Dễ nghe)" }
+    ];
+
+    const ttsAudioCache = new Map(); // cacheKey -> ArrayBuffer (MP3 bytes)
+    let currentHtmlAudio = null;
+
+    const VOICE_CATALOG = [
+      // --- 15 GIỌNG NỮ CHUẨN QUỐC TẾ (UK / US / AU / CA / IE / NZ) ---
+      { id: "en-GB-SoniaNeural", shortName: "Sonia", style: "Chuẩn phát thanh", gender: "female", accent: "UK", accentLabel: "Anh", match: ["sonia"], pitchHint: 1.00, rateHint: -4, slotIdx: 0, hd: true },
+      { id: "en-GB-LibbyNeural", shortName: "Libby", style: "Tươi sáng, rõ", gender: "female", accent: "UK", accentLabel: "Anh", match: ["libby"], pitchHint: 1.12, rateHint: 2, slotIdx: 1, hd: true },
+      { id: "en-GB-MaisieNeural", shortName: "Maisie", style: "Trẻ trung, nhẹ", gender: "female", accent: "UK", accentLabel: "Anh", match: ["maisie"], pitchHint: 1.22, rateHint: 5, slotIdx: 2, hd: true },
+      { id: "en-GB-HollieNeural", shortName: "Hollie", style: "Ấm áp, tự nhiên", gender: "female", accent: "UK", accentLabel: "Anh", match: ["hollie"], pitchHint: 0.94, rateHint: -6, slotIdx: 3, hd: true },
+      { id: "en-US-JennyNeural", shortName: "Jenny", style: "Thân thiện, dễ nghe", gender: "female", accent: "US", accentLabel: "Mỹ", match: ["jenny"], pitchHint: 1.04, rateHint: 0, slotIdx: 4, hd: true },
+      { id: "en-US-AriaNeural", shortName: "Aria", style: "Giàu biểu cảm", gender: "female", accent: "US", accentLabel: "Mỹ", match: ["aria"], pitchHint: 1.10, rateHint: 4, slotIdx: 5, hd: true },
+      { id: "en-US-AvaNeural", shortName: "Ava", style: "Hiện đại, sắc nét", gender: "female", accent: "US", accentLabel: "Mỹ", match: ["ava"], pitchHint: 0.98, rateHint: 1, slotIdx: 6, hd: true },
+      { id: "en-US-EmmaNeural", shortName: "Emma", style: "Mượt mà, điềm tĩnh", gender: "female", accent: "US", accentLabel: "Mỹ", match: ["emma"], pitchHint: 0.92, rateHint: -5, slotIdx: 7, hd: true },
+      { id: "en-US-MichelleNeural", shortName: "Michelle", style: "Trưởng thành, trầm", gender: "female", accent: "US", accentLabel: "Mỹ", match: ["michelle"], pitchHint: 0.88, rateHint: -7, slotIdx: 8, hd: true },
+      { id: "en-US-CoraNeural", shortName: "Cora", style: "Nhẹ nhàng, trong", gender: "female", accent: "US", accentLabel: "Mỹ", match: ["cora"], pitchHint: 1.17, rateHint: 3, slotIdx: 9, hd: true },
+      { id: "en-US-NancyNeural", shortName: "Nancy", style: "Sư phạm, chậm rãi", gender: "female", accent: "US", accentLabel: "Mỹ", match: ["nancy"], pitchHint: 0.96, rateHint: -8, slotIdx: 10, hd: true },
+      { id: "en-AU-NatashaNeural", shortName: "Natasha", style: "Úc chuẩn, rõ chữ", gender: "female", accent: "AU", accentLabel: "Úc", match: ["natasha"], pitchHint: 1.06, rateHint: -2, slotIdx: 11, hd: true },
+      { id: "en-CA-ClaraNeural", shortName: "Clara", style: "Canada trung tính", gender: "female", accent: "CA", accentLabel: "Canada", match: ["clara"], pitchHint: 1.02, rateHint: -3, slotIdx: 12, hd: true },
+      { id: "en-IE-EmilyNeural", shortName: "Emily", style: "Ireland dịu dàng", gender: "female", accent: "IE", accentLabel: "Ireland", match: ["emily"], pitchHint: 1.14, rateHint: 0, slotIdx: 13, hd: true },
+      { id: "en-NZ-MollyNeural", shortName: "Molly", style: "Năng động, vui", gender: "female", accent: "NZ", accentLabel: "NZ", match: ["molly"], pitchHint: 1.20, rateHint: 6, slotIdx: 14, hd: true },
+
+      // --- 15 GIỌNG NAM CHUẨN QUỐC TẾ (UK / US / AU / CA / IE / NZ) ---
+      { id: "en-GB-RyanNeural", shortName: "Ryan", style: "Chuẩn phát thanh", gender: "male", accent: "UK", accentLabel: "Anh", match: ["ryan"], pitchHint: 0.98, rateHint: -3, slotIdx: 0, hd: true },
+      { id: "en-GB-ThomasNeural", shortName: "Thomas", style: "Trầm ấm, lịch lãm", gender: "male", accent: "UK", accentLabel: "Anh", match: ["thomas"], pitchHint: 0.86, rateHint: -6, slotIdx: 1, hd: true },
+      { id: "en-GB-AlfieNeural", shortName: "Alfie", style: "Trẻ trung, sinh động", gender: "male", accent: "UK", accentLabel: "Anh", match: ["alfie"], pitchHint: 1.14, rateHint: 5, slotIdx: 2, hd: true },
+      { id: "en-GB-OliverNeural", shortName: "Oliver", style: "Rõ ràng, điềm đạm", gender: "male", accent: "UK", accentLabel: "Anh", match: ["oliver"], pitchHint: 0.92, rateHint: -4, slotIdx: 3, hd: true },
+      { id: "en-US-GuyNeural", shortName: "Guy", style: "Mỹ chuẩn, dễ nghe", gender: "male", accent: "US", accentLabel: "Mỹ", match: ["guy"], pitchHint: 0.96, rateHint: 0, slotIdx: 4, hd: true },
+      { id: "en-US-AndrewNeural", shortName: "Andrew", style: "Ấm áp, tự nhiên", gender: "male", accent: "US", accentLabel: "Mỹ", match: ["andrew"], pitchHint: 0.90, rateHint: -2, slotIdx: 5, hd: true },
+      { id: "en-US-DavisNeural", shortName: "Davis", style: "Thuyết minh, sâu", gender: "male", accent: "US", accentLabel: "Mỹ", match: ["davis"], pitchHint: 0.82, rateHint: -7, slotIdx: 6, hd: true },
+      { id: "en-US-BrianNeural", shortName: "Brian", style: "Đọc tin, rõ nét", gender: "male", accent: "US", accentLabel: "Mỹ", match: ["brian"], pitchHint: 0.88, rateHint: -5, slotIdx: 7, hd: true },
+      { id: "en-US-ChristopherNeural", shortName: "Christopher", style: "Chín chắn, chuẩn", gender: "male", accent: "US", accentLabel: "Mỹ", match: ["christopher"], pitchHint: 0.84, rateHint: -8, slotIdx: 8, hd: true },
+      { id: "en-US-EricNeural", shortName: "Eric", style: "Tươi trẻ, thân thiện", gender: "male", accent: "US", accentLabel: "Mỹ", match: ["eric"], pitchHint: 1.08, rateHint: 4, slotIdx: 9, hd: true },
+      { id: "en-US-SteffanNeural", shortName: "Steffan", style: "Hiện đại, lưu loát", gender: "male", accent: "US", accentLabel: "Mỹ", match: ["steffan"], pitchHint: 1.03, rateHint: 2, slotIdx: 10, hd: true },
+      { id: "en-AU-WilliamNeural", shortName: "William", style: "Úc chuẩn, rõ chữ", gender: "male", accent: "AU", accentLabel: "Úc", match: ["william"], pitchHint: 0.94, rateHint: -1, slotIdx: 11, hd: true },
+      { id: "en-CA-LiamNeural", shortName: "Liam", style: "Canada trung tính", gender: "male", accent: "CA", accentLabel: "Canada", match: ["liam"], pitchHint: 1.01, rateHint: -2, slotIdx: 12, hd: true },
+      { id: "en-IE-ConnorNeural", shortName: "Connor", style: "Ireland thân thiện", gender: "male", accent: "IE", accentLabel: "Ireland", match: ["connor"], pitchHint: 1.06, rateHint: 1, slotIdx: 13, hd: true },
+      { id: "en-NZ-MitchellNeural", shortName: "Mitchell", style: "Năng động, rõ ràng", gender: "male", accent: "NZ", accentLabel: "NZ", match: ["mitchell"], pitchHint: 1.04, rateHint: 2, slotIdx: 14, hd: true },
+      // --- GIỌNG BỔ SUNG CHUẨN CAMBRIDGE (UK / RP) ---
+      { id: "en-GB-BellaNeural", shortName: "Bella", style: "Cambridge RP dịu dàng", gender: "female", accent: "UK", accentLabel: "Anh", match: ["bella"], pitchHint: 1.03, rateHint: -3, slotIdx: 15, hd: true },
+      { id: "en-GB-AbbiNeural", shortName: "Abbi", style: "Cambridge hội thoại trẻ", gender: "female", accent: "UK", accentLabel: "Anh", match: ["abbi"], pitchHint: 1.06, rateHint: 1, slotIdx: 16, hd: true },
+      { id: "en-GB-ElliotNeural", shortName: "Elliot", style: "Cambridge RP lịch lãm", gender: "male", accent: "UK", accentLabel: "Anh", match: ["elliot"], pitchHint: 0.96, rateHint: -4, slotIdx: 15, hd: true },
+      { id: "en-GB-EthanNeural", shortName: "Ethan", style: "Cambridge phát thanh nam", gender: "male", accent: "UK", accentLabel: "Anh", match: ["ethan"], pitchHint: 0.99, rateHint: -2, slotIdx: 16, hd: true }
+    ].map(v => ({
+      ...v,
+      genderLabel: v.gender === "female" ? "Nữ" : "Nam",
+      label: `${v.gender === "female" ? "Nữ" : "Nam"} • ${v.accentLabel} (${v.shortName} - ${v.style}) ★`
+    }));
+
+    // =========================================================================
+    // 2. 10 INTRO MUSIC TRACKS (5 - 8 seconds, pure Web Audio synthesis)
+    // =========================================================================
+    const INTRO_MUSIC_TRACKS = [
+      { id: "none", name: "Không dùng nhạc dạo", duration: 0, notes: [] },
+      {
+        id: "cambridge_bell",
+        name: "1. Chuông thi chuẩn Cambridge (6.0s)",
+        duration: 6.0,
+        wave: "sine",
+        bpm: 100,
+        notes: [
+          { f: 523.25, t: 0.0, d: 1.6, g: 0.25 },
+          { f: 659.25, t: 0.7, d: 1.6, g: 0.22 },
+          { f: 783.99, t: 1.4, d: 1.8, g: 0.24 },
+          { f: 1046.5, t: 2.2, d: 2.2, g: 0.20 },
+          { f: 523.25, t: 3.4, d: 2.4, g: 0.16 },
+          { f: 659.25, t: 3.6, d: 2.2, g: 0.16 },
+          { f: 783.99, t: 3.8, d: 2.0, g: 0.18 }
+        ]
+      },
+      {
+        id: "bright_morning",
+        name: "2. Sáng tươi năng động (6.0s)",
+        duration: 6.0,
+        wave: "triangle",
+        notes: [
+          { f: 392.0, t: 0.0, d: 0.55, g: 0.22 },
+          { f: 493.88, t: 0.35, d: 0.55, g: 0.22 },
+          { f: 587.33, t: 0.7, d: 0.7, g: 0.24 },
+          { f: 783.99, t: 1.15, d: 0.9, g: 0.22 },
+          { f: 659.25, t: 1.85, d: 0.6, g: 0.20 },
+          { f: 587.33, t: 2.25, d: 0.6, g: 0.20 },
+          { f: 523.25, t: 2.7, d: 0.9, g: 0.22 },
+          { f: 587.33, t: 3.3, d: 0.7, g: 0.20 },
+          { f: 783.99, t: 3.85, d: 1.9, g: 0.24 },
+          { f: 392.0, t: 3.85, d: 1.9, g: 0.16 },
+          { f: 493.88, t: 3.85, d: 1.9, g: 0.15 }
+        ]
+      },
+      {
+        id: "soft_piano",
+        name: "3. Piano nhẹ nhàng thanh lịch (7.0s)",
+        duration: 7.0,
+        wave: "sine",
+        notes: [
+          { f: 261.63, t: 0.0, d: 2.2, g: 0.18 },
+          { f: 329.63, t: 0.35, d: 2.0, g: 0.16 },
+          { f: 392.0, t: 0.7, d: 1.9, g: 0.16 },
+          { f: 493.88, t: 1.1, d: 1.8, g: 0.15 },
+          { f: 293.66, t: 2.1, d: 2.2, g: 0.18 },
+          { f: 349.23, t: 2.45, d: 2.0, g: 0.16 },
+          { f: 440.0, t: 2.8, d: 1.9, g: 0.16 },
+          { f: 523.25, t: 3.2, d: 1.8, g: 0.16 },
+          { f: 261.63, t: 4.3, d: 2.5, g: 0.20 },
+          { f: 392.0, t: 4.5, d: 2.3, g: 0.18 },
+          { f: 523.25, t: 4.75, d: 2.1, g: 0.20 },
+          { f: 659.25, t: 5.0, d: 1.9, g: 0.16 }
+        ]
+      },
+      {
+        id: "academic_chime",
+        name: "4. Học thuật trang trọng (6.0s)",
+        duration: 6.0,
+        wave: "sine",
+        notes: [
+          { f: 440.0, t: 0.0, d: 1.3, g: 0.22 },
+          { f: 554.37, t: 0.45, d: 1.3, g: 0.20 },
+          { f: 659.25, t: 0.9, d: 1.5, g: 0.22 },
+          { f: 587.33, t: 1.9, d: 1.2, g: 0.20 },
+          { f: 440.0, t: 2.5, d: 1.4, g: 0.20 },
+          { f: 329.63, t: 3.4, d: 2.3, g: 0.18 },
+          { f: 440.0, t: 3.6, d: 2.1, g: 0.20 },
+          { f: 659.25, t: 3.85, d: 1.9, g: 0.18 },
+          { f: 880.0, t: 4.1, d: 1.8, g: 0.15 }
+        ]
+      },
+      {
+        id: "marimba_play",
+        name: "5. Marimba sinh động (5.5s)",
+        duration: 5.5,
+        wave: "triangle",
+        notes: [
+          { f: 523.25, t: 0.0, d: 0.35, g: 0.24 },
+          { f: 659.25, t: 0.28, d: 0.35, g: 0.24 },
+          { f: 783.99, t: 0.56, d: 0.35, g: 0.24 },
+          { f: 659.25, t: 0.84, d: 0.35, g: 0.22 },
+          { f: 587.33, t: 1.2, d: 0.35, g: 0.22 },
+          { f: 698.46, t: 1.48, d: 0.35, g: 0.22 },
+          { f: 880.0, t: 1.76, d: 0.45, g: 0.24 },
+          { f: 783.99, t: 2.3, d: 0.35, g: 0.22 },
+          { f: 659.25, t: 2.6, d: 0.35, g: 0.22 },
+          { f: 523.25, t: 2.95, d: 0.45, g: 0.24 },
+          { f: 783.99, t: 3.35, d: 0.45, g: 0.20 },
+          { f: 1046.5, t: 3.8, d: 1.5, g: 0.25 }
+        ]
+      },
+      {
+        id: "warm_sunrise",
+        name: "6. Bình minh ấm áp (7.5s)",
+        duration: 7.5,
+        wave: "sine",
+        notes: [
+          { f: 196.0, t: 0.0, d: 3.2, g: 0.16 },
+          { f: 246.94, t: 0.2, d: 3.0, g: 0.14 },
+          { f: 293.66, t: 0.5, d: 2.8, g: 0.14 },
+          { f: 392.0, t: 1.1, d: 2.4, g: 0.18 },
+          { f: 220.0, t: 2.8, d: 2.8, g: 0.16 },
+          { f: 329.63, t: 3.1, d: 2.5, g: 0.14 },
+          { f: 440.0, t: 3.4, d: 2.4, g: 0.16 },
+          { f: 261.63, t: 4.8, d: 2.6, g: 0.18 },
+          { f: 329.63, t: 5.0, d: 2.4, g: 0.16 },
+          { f: 392.0, t: 5.2, d: 2.2, g: 0.16 },
+          { f: 523.25, t: 5.5, d: 1.9, g: 0.18 }
+        ]
+      },
+      {
+        id: "radio_news",
+        name: "7. Bản tin đài phát thanh (5.5s)",
+        duration: 5.5,
+        wave: "triangle",
+        notes: [
+          { f: 440.0, t: 0.0, d: 0.22, g: 0.22 },
+          { f: 440.0, t: 0.28, d: 0.22, g: 0.22 },
+          { f: 587.33, t: 0.56, d: 0.45, g: 0.24 },
+          { f: 523.25, t: 1.15, d: 0.35, g: 0.20 },
+          { f: 659.25, t: 1.55, d: 0.55, g: 0.24 },
+          { f: 783.99, t: 2.25, d: 0.4, g: 0.22 },
+          { f: 880.0, t: 2.7, d: 0.5, g: 0.24 },
+          { f: 587.33, t: 3.4, d: 1.9, g: 0.22 },
+          { f: 440.0, t: 3.4, d: 1.9, g: 0.16 },
+          { f: 880.0, t: 3.6, d: 1.7, g: 0.18 }
+        ]
+      },
+      {
+        id: "lofi_study",
+        name: "8. Lo-fi tập trung học tập (8.0s)",
+        duration: 8.0,
+        wave: "sine",
+        notes: [
+          { f: 261.63, t: 0.0, d: 2.0, g: 0.15 },
+          { f: 311.13, t: 0.0, d: 2.0, g: 0.12 },
+          { f: 392.0, t: 0.0, d: 2.0, g: 0.12 },
+          { f: 466.16, t: 0.6, d: 1.4, g: 0.11 },
+          { f: 233.08, t: 2.0, d: 2.0, g: 0.15 },
+          { f: 293.66, t: 2.0, d: 2.0, g: 0.12 },
+          { f: 349.23, t: 2.0, d: 2.0, g: 0.12 },
+          { f: 440.0, t: 2.6, d: 1.4, g: 0.11 },
+          { f: 207.65, t: 4.0, d: 2.0, g: 0.15 },
+          { f: 261.63, t: 4.0, d: 2.0, g: 0.12 },
+          { f: 311.13, t: 4.0, d: 2.0, g: 0.12 },
+          { f: 392.0, t: 4.6, d: 1.4, g: 0.11 },
+          { f: 196.0, t: 6.0, d: 2.0, g: 0.16 },
+          { f: 293.66, t: 6.0, d: 2.0, g: 0.14 },
+          { f: 392.0, t: 6.15, d: 1.85, g: 0.14 }
+        ]
+      },
+      {
+        id: "harp_cascade",
+        name: "9. Đàn hạc du dương (6.5s)",
+        duration: 6.5,
+        wave: "sine",
+        notes: [
+          { f: 261.63, t: 0.0, d: 1.8, g: 0.16 },
+          { f: 329.63, t: 0.25, d: 1.7, g: 0.16 },
+          { f: 392.0, t: 0.5, d: 1.6, g: 0.16 },
+          { f: 493.88, t: 0.75, d: 1.6, g: 0.16 },
+          { f: 523.25, t: 1.0, d: 1.6, g: 0.16 },
+          { f: 659.25, t: 1.25, d: 1.6, g: 0.15 },
+          { f: 783.99, t: 1.5, d: 1.8, g: 0.15 },
+          { f: 1046.5, t: 1.8, d: 2.0, g: 0.14 },
+          { f: 783.99, t: 2.7, d: 1.8, g: 0.15 },
+          { f: 659.25, t: 3.1, d: 1.8, g: 0.15 },
+          { f: 523.25, t: 3.5, d: 2.5, g: 0.18 },
+          { f: 392.0, t: 3.8, d: 2.3, g: 0.16 },
+          { f: 261.63, t: 4.1, d: 2.2, g: 0.18 }
+        ]
+      },
+      {
+        id: "exam_fanfare",
+        name: "10. Nhạc hiệu mở đầu kỳ thi (6.0s)",
+        duration: 6.0,
+        wave: "triangle",
+        notes: [
+          { f: 392.0, t: 0.0, d: 0.45, g: 0.22 },
+          { f: 523.25, t: 0.4, d: 0.45, g: 0.24 },
+          { f: 659.25, t: 0.8, d: 0.55, g: 0.24 },
+          { f: 783.99, t: 1.35, d: 1.1, g: 0.25 },
+          { f: 659.25, t: 2.35, d: 0.55, g: 0.22 },
+          { f: 783.99, t: 2.85, d: 0.55, g: 0.22 },
+          { f: 1046.5, t: 3.4, d: 2.4, g: 0.25 },
+          { f: 523.25, t: 3.4, d: 2.4, g: 0.18 },
+          { f: 659.25, t: 3.4, d: 2.4, g: 0.17 },
+          { f: 783.99, t: 3.4, d: 2.4, g: 0.17 }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. PRESETS & CONSTANTS
+    // =========================================================================
+    const PRESETS = {
+      family: {
+        title: "Family Life (Peter & Linda)",
+        intro: "You will hear a conversation between Peter and Linda about their family life and household chores. Listen carefully and decide whether the following statements are true or false. You will hear the conversation twice.",
+        script: `Peter: Hi, Linda! What do you usually do to help your parents at home?
+
+Linda: I usually do the laundry and wash the dishes after dinner. My younger brother takes out the rubbish.
+
+Peter: What about your parents?
+
+Linda: My mother does the cooking, and my father goes shopping for groceries every Sunday. How about your family?
+
+Peter: Well, in my family, everyone shares the housework equally. I clean the floor and water the plants every morning.`
+      },
+      edison: {
+        title: "Bài mẫu Edison (Độc thoại)",
+        intro: "You will hear a short talk about Thomas Edison, one of the greatest inventors in history. Listen carefully and fill in each blank with no more than two words. You will hear the talk twice.",
+        script: `Narrator: Thomas Edison was born in 1847 in the United States. As a young boy, he was very curious and loved reading science books.
+
+Narrator: Although he had very little formal schooling, he never stopped learning and experimenting in his home laboratory.
+
+Narrator: Edison invented many useful devices, including the electric light bulb and the phonograph, which completely changed modern life.`
+      },
+      environment: {
+        title: "Green Living (Hội thoại 3 người)",
+        intro: "You will hear a discussion between Lan, Minh, and Sarah about going green at school. Listen carefully and choose the best answer A, B, C, or D. You will hear the recording twice.",
+        script: `Lan: Hey everyone! Our club is organising a Green Day event next Friday. Do you have any ideas?
+
+Minh: I think we should encourage students to bring reusable water bottles instead of buying plastic ones.
+
+Sarah: That's a great idea, Minh! We can also set up recycling bins around the schoolyard and ask each class to plant a small tree.
+
+Lan: Awesome! Let's make colorful posters to remind everyone to turn off the lights and fans when leaving the classroom.`
+      },
+      travel: {
+        title: "Weekend Trip (Du lịch)",
+        intro: "You will hear a conversation between Tom and Anna about their plans for the weekend. Listen carefully and answer the questions. You will hear the conversation twice.",
+        script: `Tom: Are you doing anything special this weekend, Anna?
+
+Anna: Yes! My family is going on a short trip to the beach on Saturday morning. We'll stay there until Sunday evening.
+
+Tom: Sounds wonderful! How are you getting there?
+
+Anna: We're driving early at six o'clock to avoid traffic. What about you?
+
+Tom: I'm going to visit my grandparents in the countryside and help them harvest vegetables.`
+      }
+    };
+
+    const INTRO_TEMPLATES = {
+      tf: "You will hear a conversation between Peter and Linda. Listen carefully and decide whether the following statements are true or false. You will hear the conversation twice.",
+      mcq: "You will hear a recording about a school project. Listen carefully and choose the best answer A, B, C, or D for each question. You will hear the recording twice.",
+      gap: "You will hear a short talk. Listen carefully and complete the notes below with NO MORE THAN TWO WORDS for each blank. You will hear the talk twice."
+    };
+
+    const SPEAKER_COLORS = [
+      { bg: "bg-sky-100", text: "text-sky-800", border: "border-sky-200", badge: "bg-sky-600" },
+      { bg: "bg-teal-100", text: "text-teal-800", border: "border-teal-200", badge: "bg-teal-600" },
+      { bg: "bg-emerald-100", text: "text-emerald-800", border: "border-emerald-200", badge: "bg-emerald-600" },
+      { bg: "bg-cyan-100", text: "text-cyan-800", border: "border-cyan-200", badge: "bg-cyan-600" },
+      { bg: "bg-blue-100", text: "text-blue-800", border: "border-blue-200", badge: "bg-blue-600" },
+      { bg: "bg-amber-100", text: "text-amber-800", border: "border-amber-200", badge: "bg-amber-600" }
+    ];
+
+    const FEMALE_NAME_HINTS = ["linda", "mary", "sarah", "anna", "emma", "lan", "mai", "hoa", "linh", "trang", "vy", "nhi", "thao", "huong", "kate", "lucy", "sophia", "chloe", "mia", "olivia", "emily", "helen", "susan", "jane", "lisa", "jessica", "mrs", "ms", "miss", "woman", "girl", "mother", "mom", "sister", "narrator", "host", "interviewer", "announcer"];
+    const MALE_NAME_HINTS = ["peter", "tom", "john", "david", "mark", "paul", "mike", "ben", "nam", "minh", "hung", "tuan", "duc", "khoa", "anh", "jack", "james", "alex", "robert", "william", "henry", "chris", "sam", "daniel", "mr", "man", "boy", "father", "dad", "brother"];
+
+    const MALE_VOICE_HINTS = ["david", "mark", "george", "ryan", "guy", "william", "daniel", "rishi", "james", "oliver", "arthur", "fred", "alex", "aaron", "eric", "steffan", "christopher", "andrew", "brian", "male", "thomas", "liam", "connor", "mitchell", "sam", "davis", "tony", "jason", "jacob", "roger", "alfie", "elliot", "oliver", "steffan"];
+    const FEMALE_VOICE_HINTS = ["sonia", "libby", "aria", "jenny", "zira", "samantha", "karen", "moira", "tessa", "victoria", "hazel", "susan", "catherine", "natasha", "clara", "ava", "emma", "michelle", "nancy", "sara", "jane", "female", "serena", "martha", "fiona", "veena", "allison", "nicky", "maisie", "molly", "hollie", "cora", "emily", "molly"];
+
+    // =========================================================================
+    // 4. STATE (MULTI-PART)
+    // =========================================================================
+    function createPart(name, intro, script) {
+      return {
+        id: "part_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+        name: name || "Part 1",
+        includeIntro: true,
+        introText: intro || "",
+        narratorVoiceId: "en-GB-SoniaNeural",
+        narratorRate: -5,
+        introPause: 5,
+        readTwice: true,
+        useTransition: true,
+        transitionText: "Now, listen again.",
+        betweenPause: 4,
+        turnPause: 0.8,
+        script: script || "",
+        speakers: {} // speakerName -> { voiceId, ratePct, pitch, genderFilter, colorIdx }
+      };
+    }
+
+    const state = {
+      osVoices: [], // raw browser Web Speech voices
+      voiceOptions: [], // actual selectable distinct voices (real OS voices first + distinct variants)
+      aiApiKey: (function(){ try { return localStorage.getItem("els_openai_key") || ""; } catch(e) { return ""; } })(),
+      aiMode: (function(){ try { return localStorage.getItem("els_ai_mode") || "browser"; } catch(e) { return "browser"; } })(), // "browser" | "openai"
+      naturalProsody: true,
+      parts: [],
+      activePartIdx: 0,
+      viewMode: "edit",
+      // Global settings
+      introMusicId: "cambridge_bell",
+      musicEachPart: false,
+      musicVolume: 0.65,
+      interPartPause: 5,
+      playAllParts: true,
+      mp3Bitrate: 64,
+      // Playback
+      queue: [],
+      queueIdx: -1,
+      isPlaying: false,
+      isPaused: false,
+      isRecording: false,
+      activeLineId: null,
+      activePartId: null,
+      waitTimer: null,
+      eqTimer: null,
+      musicCtx: null,
+      musicStopFlag: false,
+      // Recording
+      mediaRecorder: null,
+      recordedChunks: [],
+      captureStream: null
+    };
+
+    const synth = window.speechSynthesis || null;
+
+    function getActivePart() {
+      return state.parts[state.activePartIdx] || state.parts[0];
+    }
+
+    // =========================================================================
+    // 5. HELPERS & VOICE MATCHING
+    // =========================================================================
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const colors = {
+        info: "bg-slate-900 text-white border-slate-700",
+        success: "bg-emerald-600 text-white border-emerald-500",
+        warning: "bg-amber-500 text-slate-950 border-amber-400",
+        error: "bg-rose-600 text-white border-rose-500"
+      };
+      toast.className = `toast-enter px-4 py-2.5 rounded-xl shadow-xl border text-xs font-medium flex items-center gap-2 ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transition = "opacity 0.25s ease";
+        setTimeout(() => toast.remove(), 260);
+      }, 3400);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+    function escapeAttr(str) {
+      return String(str).replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function detectOSVoiceGender(voiceName) {
+      const n = (voiceName || "").toLowerCase();
+      if (FEMALE_VOICE_HINTS.some(h => n.includes(h))) return "female";
+      if (MALE_VOICE_HINTS.some(h => n.includes(h))) return "male";
+      return "unknown";
+    }
+
+    function guessSpeakerGender(speakerName) {
+      const n = (speakerName || "").toLowerCase().trim();
+      const firstWord = n.split(/\s+/)[0].replace(/[^a-z]/g, "");
+      if (FEMALE_NAME_HINTS.includes(firstWord) || n.includes("mrs") || n.includes("ms.") || n.includes("girl") || n.includes("woman")) return "female";
+      if (MALE_NAME_HINTS.includes(firstWord) || n.includes("mr.") || n.includes("mr ") || n.includes("boy") || n.includes("man")) return "male";
+      return "unknown";
+    }
+
+    function accentInfoFromLang(lang) {
+      const l = (lang || "").toLowerCase();
+      if (l.startsWith("en-gb")) return { code: "UK", label: "Anh" };
+      if (l.startsWith("en-us")) return { code: "US", label: "Mỹ" };
+      if (l.startsWith("en-au")) return { code: "AU", label: "Úc" };
+      if (l.startsWith("en-ca")) return { code: "CA", label: "Canada" };
+      if (l.startsWith("en-ie")) return { code: "IE", label: "Ireland" };
+      if (l.startsWith("en-nz")) return { code: "NZ", label: "NZ" };
+      if (l.startsWith("en-in")) return { code: "IN", label: "Ấn Độ" };
+      return { code: "EN", label: "Quốc tế" };
+    }
+
+    function cleanOSVoiceName(name) {
+      return (name || "")
+        .replace(/Microsoft\s+/i, "")
+        .replace(/Online\s+\(Natural\)\s*-\s*/i, "")
+        .replace(/English\s*\([^)]*\)\s*/i, "")
+        .replace(/Google\s+/i, "")
+        .replace(/Desktop\s*-\s*/i, "")
+        .trim() || name;
+    }
+
+    function loadOSVoices() {
+      // Always collect any real browser/OS English voices for best native matching
+      const all = synth ? (synth.getVoices() || []) : [];
+      const en = all.filter(v => (v.lang || "").toLowerCase().startsWith("en"));
+      const rawList = en.length ? en : all;
+
+      const seenURI = new Set();
+      const mappedOS = [];
+      rawList.forEach(raw => {
+        const uri = raw.voiceURI || raw.name;
+        if (seenURI.has(uri)) return;
+        seenURI.add(uri);
+        const acc = accentInfoFromLang(raw.lang);
+        const gender = detectOSVoiceGender(raw.name);
+        mappedOS.push({
+          raw,
+          voiceURI: uri,
+          name: raw.name,
+          shortName: cleanOSVoiceName(raw.name),
+          lower: raw.name.toLowerCase(),
+          lang: raw.lang || "en-GB",
+          accent: acc.code,
+          accentLabel: acc.label,
+          gender,
+          isGoogleOrNatural: /natural|online|neural|google/i.test(raw.name)
+        });
+      });
+
+      // Sort Natural/Neural voices first so fallback mapping always picks the highest-quality natural voice!
+      const accentOrder = { UK: 1, US: 2, AU: 3, CA: 4, IE: 5, NZ: 6, IN: 7, EN: 8 };
+      mappedOS.sort((a, b) => {
+        if (a.isGoogleOrNatural !== b.isGoogleOrNatural) return b.isGoogleOrNatural - a.isGoogleOrNatural;
+        const ra = accentOrder[a.accent] || 9;
+        const rb = accentOrder[b.accent] || 9;
+        if (ra !== rb) return ra - rb;
+        return a.shortName.localeCompare(b.shortName);
+      });
+      state.osVoices = mappedOS;
+
+      // ALWAYS show the full curated Cambridge & International AI Voice Catalog (15+ Female & 15+ Male) on EVERY browser!
+      const openaiMapFemale = ["sage", "nova", "shimmer", "coral", "ballad"];
+      const openaiMapMale = ["fable", "onyx", "echo", "ash", "alloy"];
+
+      const options = VOICE_CATALOG.map((cat, idx) => {
+        const exactMatch = mappedOS.find(v => cat.match.some(m => v.lower.includes(m)));
+        const isNativeAI = exactMatch ? exactMatch.isGoogleOrNatural : false;
+        const apiVoice = cat.gender === "female"
+          ? openaiMapFemale[cat.slotIdx % openaiMapFemale.length]
+          : openaiMapMale[cat.slotIdx % openaiMapMale.length];
+        return {
+          id: cat.id,
+          apiVoice: apiVoice,
+          isRealOS: !!exactMatch,
+          isNaturalAI: true,
+          hasExactNativeMatch: !!exactMatch,
+          voiceURI: exactMatch ? exactMatch.voiceURI : null,
+          raw: exactMatch ? exactMatch.raw : null,
+          lang: cat.id.slice(0, 5),
+          gender: cat.gender,
+          genderLabel: cat.genderLabel,
+          accent: cat.accent,
+          accentLabel: cat.accentLabel,
+          shortName: cat.shortName,
+          style: cat.style,
+          slotIdx: cat.slotIdx,
+          match: cat.match,
+          pitchMul: cat.pitchHint || 1.0,
+          rateOffset: cat.rateHint || 0,
+          label: `✨ ${cat.genderLabel} • ${cat.accentLabel} (${cat.shortName} - ${cat.style})${isNativeAI ? " ★" : ""}`
+        };
+      });
+
+      state.voiceOptions = options;
+
+      // Header badge & banner
+      const femaleCnt = options.filter(o => o.gender === "female").length;
+      const maleCnt = options.filter(o => o.gender === "male").length;
+      const exactAICnt = options.filter(o => o.hasExactNativeMatch).length;
+      const usingOpenAI = state.aiMode === "openai" && state.aiApiKey.trim();
+
+      const badge = document.getElementById("voice-count-label");
+      const dot = document.getElementById("voice-dot");
+      if (badge) {
+        badge.textContent = usingOpenAI
+          ? `${options.length} giọng AI Người thật`
+          : `${femaleCnt} Nữ • ${maleCnt} Nam AI`;
+      }
+      if (dot) {
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+      }
+
+      const banner = document.getElementById("natural-voice-banner");
+      if (banner) {
+        if (usingOpenAI) {
+          banner.className = "mb-3 px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2";
+          banner.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Đang bật <strong>AI Người thật (OpenAI TTS)</strong> cho toàn bộ <strong>${options.length} giọng</strong> — tự nhiên như người thật trên mọi trình duyệt &amp; xuất MP3 trực tiếp!</span>`;
+        } else if (exactAICnt >= 8) {
+          banner.className = "mb-3 px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2";
+          banner.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Đã tải đủ <strong>${options.length} giọng AI Tự nhiên</strong> (${femaleCnt} Nữ • ${maleCnt} Nam) chuẩn Cambridge &amp; Quốc tế.</span>`;
+        } else {
+          banner.className = "mb-3 px-3 py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs text-sky-900 flex items-center gap-2";
+          banner.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4 text-sky-600 shrink-0"></i><span>Hiển thị đủ <strong>${options.length} giọng AI</strong> (${femaleCnt} Nữ • ${maleCnt} Nam). Trên trình duyệt hiện tại sẽ phát bằng <strong>${mappedOS.length} giọng sẵn có</strong>; muốn 100% giọng người thật trên <strong>mọi trình duyệt</strong>, bật <strong>AI Người thật</strong> trong nút <strong>Giọng AI Cambridge</strong> (hoặc mở trên Microsoft Edge miễn phí).</span>`;
+        }
+      }
+
+      // Sync existing parts so every speaker has a valid distinct catalog voice
+      if (state.parts && state.parts.length > 0) {
+        const validIds = new Set(state.voiceOptions.map(o => o.id));
+        state.parts.forEach(part => {
+          if (!validIds.has(part.narratorVoiceId)) {
+            part.narratorVoiceId = "en-GB-SoniaNeural";
+          }
+          const used = new Set([part.narratorVoiceId]);
+          Object.keys(part.speakers).forEach((sp, idx) => {
+            if (!validIds.has(part.speakers[sp].voiceId)) {
+              const picked = pickCatalogVoiceForSpeaker(sp, idx, used, part.narratorVoiceId);
+              used.add(picked);
+              part.speakers[sp].voiceId = picked;
+            } else {
+              used.add(part.speakers[sp].voiceId);
+            }
+          });
+        });
+        renderNarratorSelect();
+        renderSpeakers();
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function resolveOSVoiceForCatalog(optionId) {
+      const opt = state.voiceOptions.find(o => o.id === optionId);
+      if (opt && opt.hasExactNativeMatch && opt.voiceURI) {
+        const live = state.osVoices.find(v => v.voiceURI === opt.voiceURI)?.raw || opt.raw;
+        if (live) return { voice: live, lang: live.lang, pitchMul: 1.0, rateOffset: 0 };
+      }
+
+      if (!state.osVoices.length) {
+        return { voice: null, lang: opt ? opt.lang : "en-GB", pitchMul: opt ? opt.pitchMul : 1.0, rateOffset: opt ? opt.rateOffset : 0 };
+      }
+
+      const gender = opt ? opt.gender : "female";
+      const accent = opt ? opt.accent : "UK";
+      const slotIdx = opt ? (opt.slotIdx || 0) : 0;
+
+      // Prefer Google/Natural OS voices first for maximum naturalness on Chrome/other browsers!
+      const naturalPool = state.osVoices.filter(v => v.isGoogleOrNatural);
+      const basePool = naturalPool.length > 0 ? naturalPool : state.osVoices;
+
+      const sameGender = basePool.filter(v => v.gender === gender);
+      const sameAccentAndGender = sameGender.filter(v => v.accent === accent);
+
+      const picked =
+        sameAccentAndGender[slotIdx % Math.max(1, sameAccentAndGender.length)] ||
+        sameGender[slotIdx % Math.max(1, sameGender.length)] ||
+        basePool.filter(v => v.accent === accent)[slotIdx % Math.max(1, basePool.filter(v => v.accent === accent).length)] ||
+        state.osVoices.filter(v => v.gender === gender)[slotIdx % Math.max(1, state.osVoices.filter(v => v.gender === gender).length)] ||
+        basePool[slotIdx % basePool.length];
+
+      return {
+        voice: picked.raw,
+        lang: picked.lang,
+        pitchMul: opt ? (opt.pitchMul || 1.0) : 1.0,
+        rateOffset: opt ? (opt.rateOffset || 0) : 0
+      };
+    }
+
+    function parseLines(scriptText) {
+      const rawLines = (scriptText || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const parsed = [];
+      let lastSpeaker = "Narrator";
+      rawLines.forEach((line, i) => {
+        const match = line.match(/^([^:]{1,30}):\s*(.+)$/);
+        if (match) {
+          lastSpeaker = match[1].trim();
+          parsed.push({ id: i, speaker: lastSpeaker, text: match[2].trim() });
+        } else {
+          parsed.push({ id: i, speaker: lastSpeaker, text: line });
+        }
+      });
+      return parsed;
+    }
+
+    function pickCatalogVoiceForSpeaker(speakerName, idx, usedIds = new Set(), narratorId = "") {
+      const list = state.voiceOptions.length ? state.voiceOptions : [];
+      if (!list.length) return "en-GB-SoniaNeural";
+
+      const guess = guessSpeakerGender(speakerName);
+      const realOnly = list.filter(o => o.isRealOS);
+      const poolByGender = (arr) => {
+        if (guess === "female") {
+          const f = arr.filter(o => o.gender === "female");
+          if (f.length) return f;
+        } else if (guess === "male") {
+          const m = arr.filter(o => o.gender === "male");
+          if (m.length) return m;
+        }
+        return arr;
+      };
+
+      // 1. Prefer an UNUSED REAL OS voice of matching gender (sounds 100% different!)
+      const realMatchUnused = poolByGender(realOnly).find(o => !usedIds.has(o.id) && o.id !== narratorId);
+      if (realMatchUnused) return realMatchUnused.id;
+
+      // 2. Prefer ANY unused real OS voice
+      const realAnyUnused = realOnly.find(o => !usedIds.has(o.id) && o.id !== narratorId);
+      if (realAnyUnused) return realAnyUnused.id;
+
+      // 3. Prefer an unused variant with matching gender
+      const varUnused = poolByGender(list).find(o => !usedIds.has(o.id) && o.id !== narratorId);
+      if (varUnused) return varUnused.id;
+
+      // 4. Cycle through real voices
+      const fallbackPool = realOnly.length ? realOnly : list;
+      return fallbackPool[idx % fallbackPool.length].id;
+    }
+
+    function ensureSpeakersSynced(part) {
+      const lines = parseLines(part.script);
+      const uniqueSpeakers = [...new Set(lines.map(l => l.speaker))];
+      const used = new Set(Object.values(part.speakers).map(s => s.voiceId));
+      const newMap = {};
+      uniqueSpeakers.forEach((sp, idx) => {
+        if (part.speakers[sp]) {
+          newMap[sp] = part.speakers[sp];
+        } else {
+          const vid = pickCatalogVoiceForSpeaker(sp, idx, used, part.narratorVoiceId);
+          used.add(vid);
+          newMap[sp] = {
+            voiceId: vid,
+            ratePct: 0,
+            pitch: 1.0,
+            genderFilter: "all",
+            colorIdx: idx % SPEAKER_COLORS.length
+          };
+        }
+      });
+      part.speakers = newMap;
+      return lines;
+    }
+
+    function estimatePartSeconds(part, includeMusic = false) {
+      const lines = parseLines(part.script);
+      const words = lines.reduce((acc, l) => acc + l.text.split(/\s+/).filter(Boolean).length, 0);
+      const introWords = part.includeIntro ? (part.introText || "").split(/\s+/).filter(Boolean).length : 0;
+      const musicTrack = INTRO_MUSIC_TRACKS.find(t => t.id === state.introMusicId);
+      const musicSec = includeMusic && musicTrack ? musicTrack.duration : 0;
+      // Listen 1: music + intro + pause + body
+      const introSec = part.includeIntro ? (introWords / 2.3 + Number(part.introPause || 0)) : 0;
+      const bodySec = (words / 2.35) + (lines.length * Number(part.turnPause || 0.8));
+      // Listen 2: NO intro! Only optional short transition phrase + between pause + body
+      const transSec = (part.readTwice && part.useTransition && part.transitionText.trim()) ? 2.0 : 0;
+      const secondSec = part.readTwice ? (transSec + Number(part.betweenPause || 4) + bodySec) : 0;
+      return Math.round(musicSec + introSec + bodySec + secondSec);
+    }
+
+    function formatMMSS(sec) {
+      const s = Math.max(0, Math.round(sec));
+      const m = Math.floor(s / 60);
+      return `${m}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    // =========================================================================
+    // 6. UI RENDERING
+    // =========================================================================
+    function renderIntroMusicSelect() {
+      const sel = document.getElementById("intro-music-select");
+      sel.innerHTML = INTRO_MUSIC_TRACKS.map(t =>
+        `<option value="${escapeAttr(t.id)}" ${t.id === state.introMusicId ? "selected" : ""}>${escapeHtml(t.name)}</option>`
+      ).join("");
+    }
+
+    function renderNarratorSelect() {
+      const part = getActivePart();
+      const sel = document.getElementById("narrator-voice");
+      if (!sel) return;
+      const females = state.voiceOptions.filter(v => v.gender === "female");
+      const males = state.voiceOptions.filter(v => v.gender === "male");
+      sel.innerHTML = `
+        <optgroup label="── Giọng Nữ AI (${females.length}) ──">
+          ${females.map(v => `<option value="${escapeAttr(v.id)}" ${v.id === part.narratorVoiceId ? "selected" : ""}>${escapeHtml(v.label)}</option>`).join("")}
+        </optgroup>
+        <optgroup label="── Giọng Nam AI (${males.length}) ──">
+          ${males.map(v => `<option value="${escapeAttr(v.id)}" ${v.id === part.narratorVoiceId ? "selected" : ""}>${escapeHtml(v.label)}</option>`).join("")}
+        </optgroup>
+      `;
+    }
+
+    function renderVoiceCatalogDrawer() {}
+
+    function renderPartTabs() {
+      const wrap = document.getElementById("part-tabs");
+      wrap.innerHTML = state.parts.map((p, idx) => {
+        const active = idx === state.activePartIdx;
+        const incMusic = state.introMusicId !== "none" && (idx === 0 || state.musicEachPart);
+        const dur = formatMMSS(estimatePartSeconds(p, incMusic));
+        return `
+          <button type="button" data-part-idx="${idx}" class="shrink-0 inline-flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold transition ${active ? "part-tab-active" : "bg-white hover:bg-slate-50 text-slate-700 border-slate-200"}">
+            <span>${escapeHtml(p.name)}</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] ${active ? "bg-white/20 text-white" : "bg-slate-100 text-slate-500"}">${dur}</span>
+          </button>
+        `;
+      }).join("");
+      document.getElementById("btn-del-part").disabled = state.parts.length <= 1;
+      document.getElementById("btn-del-part").classList.toggle("opacity-40", state.parts.length <= 1);
+    }
+
+    function syncFormFromActivePart() {
+      const part = getActivePart();
+      document.getElementById("part-name-input").value = part.name;
+      document.getElementById("step1-part-tag").textContent = `(${part.name})`;
+      document.getElementById("step2-part-tag").textContent = `(${part.name})`;
+
+      document.getElementById("chk-intro").checked = !!part.includeIntro;
+      document.getElementById("intro-text").value = part.introText;
+      document.getElementById("narrator-rate").value = part.narratorRate;
+      document.getElementById("intro-pause").value = part.introPause;
+      document.getElementById("chk-twice").checked = !!part.readTwice;
+      document.getElementById("chk-transition").checked = !!part.useTransition;
+      document.getElementById("transition-text").value = part.transitionText;
+      document.getElementById("between-pause").value = part.betweenPause;
+      document.getElementById("turn-pause").value = part.turnPause;
+      document.getElementById("turn-pause-val").textContent = `${Number(part.turnPause).toFixed(1)} s`;
+      document.getElementById("script-input").value = part.script;
+
+      syncIntroVisibility();
+      renderNarratorSelect();
+      ensureSpeakersSynced(part);
+      renderSpeakers();
+      renderBubblePreview();
+      updateAllStats();
+      renderPartTabs();
+    }
+
+    function syncIntroVisibility() {
+      const enabled = document.getElementById("chk-intro").checked;
+      const body = document.getElementById("intro-body");
+      body.style.opacity = enabled ? "1" : "0.45";
+      body.style.pointerEvents = enabled ? "auto" : "none";
+    }
+
+    function updateAllStats() {
+      const part = getActivePart();
+      const lines = parseLines(part.script);
+      const words = lines.reduce((acc, l) => acc + l.text.split(/\s+/).filter(Boolean).length, 0);
+      const partSec = estimatePartSeconds(part, state.activePartIdx === 0 || state.musicEachPart);
+
+      document.getElementById("stat-lines").innerHTML = `<i data-lucide="message-square" class="w-3.5 h-3.5"></i> ${lines.length} lượt`;
+      document.getElementById("stat-words").innerHTML = `<i data-lucide="file-text" class="w-3.5 h-3.5"></i> ${words} từ`;
+      document.getElementById("stat-duration").innerHTML = `<i data-lucide="clock" class="w-3.5 h-3.5"></i> ~${formatMMSS(partSec)}`;
+
+      // Total duration across all selected parts
+      const partsToCalc = state.playAllParts ? state.parts : [part];
+      let totalSec = 0;
+      partsToCalc.forEach((p, idx) => {
+        const incMusic = state.introMusicId !== "none" && (idx === 0 || state.musicEachPart);
+        totalSec += estimatePartSeconds(p, incMusic);
+        if (idx < partsToCalc.length - 1) totalSec += Number(state.interPartPause || 5);
+      });
+      document.getElementById("total-est-duration").textContent = `Tổng: ~${formatMMSS(totalSec)}`;
+
+      // Estimated MP3 size in MB = (bitrate_kbps * 1000 / 8 * seconds) / (1024 * 1024)
+      const kbps = parseInt(document.getElementById("mp3-bitrate").value, 10) || 64;
+      const sizeMB = ((kbps * 1000 / 8) * totalSec) / (1024 * 1024);
+      document.getElementById("est-mp3-size").textContent = sizeMB < 1 ? `~${Math.round(sizeMB * 1024)} KB` : `~${sizeMB.toFixed(2)} MB`;
+
+      renderPartTabs();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderSpeakers() {
+      const part = getActivePart();
+      const lines = parseLines(part.script);
+      const list = document.getElementById("speakers-list");
+      const names = Object.keys(part.speakers);
+
+      if (names.length === 0) {
+        list.innerHTML = `<div class="text-center py-6 text-xs text-slate-400 border border-dashed border-slate-200 rounded-xl">Hãy nhập kịch bản ở Bước 2 để hệ thống tự nhận diện nhân vật.</div>`;
+        return;
+      }
+
+      list.innerHTML = names.map(sp => {
+        const cfg = part.speakers[sp];
+        const color = SPEAKER_COLORS[cfg.colorIdx % SPEAKER_COLORS.length];
+        const count = lines.filter(l => l.speaker === sp).length;
+        const guess = guessSpeakerGender(sp);
+        const filtered = cfg.genderFilter === "all"
+          ? state.voiceOptions
+          : state.voiceOptions.filter(v => v.gender === cfg.genderFilter);
+        const listToRender = filtered.length ? filtered : state.voiceOptions;
+
+        const optionsHtml = listToRender.map(v =>
+          `<option value="${escapeAttr(v.id)}" ${v.id === cfg.voiceId ? "selected" : ""}>${escapeHtml(v.label)}</option>`
+        ).join("");
+
+        const dupWith = names.filter(other => other !== sp && part.speakers[other].voiceId === cfg.voiceId);
+        const dupBadge = dupWith.length > 0
+          ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-50 text-rose-600 font-semibold border border-rose-200">⚠ Trùng giọng với ${escapeHtml(dupWith.join(", "))}</span>`
+          : "";
+
+        const initials = sp.slice(0, 2).toUpperCase();
+        const genderHintBadge = guess === "female"
+          ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-50 text-cyan-600 font-semibold border border-cyan-100">Gợi ý: Nữ</span>`
+          : guess === "male"
+          ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-50 text-sky-600 font-semibold border border-sky-100">Gợi ý: Nam</span>`
+          : "";
+
+        return `
+          <div class="rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-200 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl ${color.bg} ${color.text} ${color.border} border font-bold text-xs flex items-center justify-center shrink-0">${escapeHtml(initials)}</div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-bold text-sm text-slate-900 truncate">${escapeHtml(sp)}</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">${count} câu</span>
+                    ${genderHintBadge}
+                    ${dupBadge}
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <div class="inline-flex rounded-lg bg-slate-100 p-0.5 text-[11px] font-semibold">
+                  ${["all", "male", "female"].map(g => {
+                    const label = g === "all" ? "Tất cả" : g === "male" ? "Nam" : "Nữ";
+                    const active = cfg.genderFilter === g ? "bg-white text-sky-700 shadow-sm" : "text-slate-500 hover:text-slate-800";
+                    return `<button type="button" data-action="filter-gender" data-speaker="${escapeAttr(sp)}" data-gender="${g}" class="px-2 py-0.5 rounded-md transition ${active}">${label}</button>`;
+                  }).join("")}
+                </div>
+                <button type="button" data-action="test-speaker" data-speaker="${escapeAttr(sp)}" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200/70 text-xs font-semibold transition">
+                  <i data-lucide="play" class="w-3 h-3"></i>
+                  Thử
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+              <div class="sm:col-span-6">
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Chọn giọng AI độc lập (không trùng lặp)</label>
+                <select data-action="change-voice" data-speaker="${escapeAttr(sp)}" class="w-full rounded-lg border border-slate-200 bg-slate-50/60 focus:bg-white px-2.5 py-1.5 text-xs text-slate-800 outline-none focus:border-sky-500">
+                  ${optionsHtml}
+                </select>
+              </div>
+              <div class="sm:col-span-3">
+                <div class="flex justify-between text-[11px] font-semibold text-slate-500 mb-1">
+                  <span>Tốc độ</span>
+                  <span class="text-sky-600" data-rate-label="${escapeAttr(sp)}">${cfg.ratePct >= 0 ? "+" : ""}${cfg.ratePct}%</span>
+                </div>
+                <input type="range" min="-35" max="35" step="5" value="${cfg.ratePct}" data-action="change-rate" data-speaker="${escapeAttr(sp)}" class="w-full" />
+              </div>
+              <div class="sm:col-span-3">
+                <div class="flex justify-between text-[11px] font-semibold text-slate-500 mb-1">
+                  <span>Độ cao</span>
+                  <span class="text-sky-600" data-pitch-label="${escapeAttr(sp)}">${Number(cfg.pitch).toFixed(1)}</span>
+                </div>
+                <input type="range" min="0.7" max="1.3" step="0.1" value="${cfg.pitch}" data-action="change-pitch" data-speaker="${escapeAttr(sp)}" class="w-full" />
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderBubblePreview() {
+      const part = getActivePart();
+      const lines = parseLines(part.script);
+      const wrap = document.getElementById("script-preview-wrap");
+      if (lines.length === 0) {
+        wrap.innerHTML = `<div class="text-center py-6 text-xs text-slate-400">Chưa có câu thoại nào để hiển thị.</div>`;
+        return;
+      }
+      wrap.innerHTML = lines.map((line, i) => {
+        const cfg = part.speakers[line.speaker] || { colorIdx: 0 };
+        const color = SPEAKER_COLORS[cfg.colorIdx % SPEAKER_COLORS.length];
+        const isActive = state.activePartId === part.id && state.activeLineId === line.id;
+        return `
+          <div class="bubble-item flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200/80 hover:border-sky-300 cursor-pointer ${isActive ? "line-active" : ""}" data-preview-line="${i}">
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase text-white shrink-0 mt-0.5 ${color.badge}">${escapeHtml(line.speaker)}</span>
+            <p class="flex-1 text-xs sm:text-sm text-slate-800 leading-relaxed">${escapeHtml(line.text)}</p>
+            <button type="button" title="Nghe riêng câu này" class="p-1.5 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-600 hover:text-sky-700 shrink-0 transition">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        `;
+      }).join("");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 7. WEB AUDIO: MUSIC SYNTHESIS & MP3 ENCODING (LAMEJS)
+    // =========================================================================
+    function stopIntroMusic() {
+      state.musicStopFlag = true;
+      if (state.musicCtx) {
+        try { state.musicCtx.close(); } catch (e) {}
+        state.musicCtx = null;
+      }
+    }
+
+    function playIntroMusic(trackId) {
+      return new Promise(resolve => {
+        const track = INTRO_MUSIC_TRACKS.find(t => t.id === trackId);
+        if (!track || track.id === "none" || !track.notes.length) {
+          resolve();
+          return;
+        }
+        stopIntroMusic();
+        state.musicStopFlag = false;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const ctx = new AudioCtx();
+          state.musicCtx = ctx;
+          const now = ctx.currentTime + 0.05;
+          const master = ctx.createGain();
+          master.gain.setValueAtTime(state.musicVolume * 0.85, now);
+          master.connect(ctx.destination);
+
+          track.notes.forEach(n => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = track.wave || "sine";
+            osc.frequency.setValueAtTime(n.f, now + n.t);
+            const peak = n.g || 0.2;
+            g.gain.setValueAtTime(0.0001, now + n.t);
+            g.gain.exponentialRampToValueAtTime(peak, now + n.t + 0.04);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+            osc.connect(g);
+            g.connect(master);
+            osc.start(now + n.t);
+            osc.stop(now + n.t + n.d + 0.05);
+          });
+
+          setTimeout(() => {
+            if (state.musicCtx === ctx) {
+              try { ctx.close(); } catch (e) {}
+              state.musicCtx = null;
+            }
+            resolve();
+          }, Math.round(track.duration * 1000));
+        } catch (e) {
+          resolve();
+        }
+      });
+    }
+
+    function playChime() {
+      return new Promise(resolve => {
+        if (!document.getElementById("chk-chime").checked) {
+          resolve();
+          return;
+        }
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(660, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.48);
+          setTimeout(() => {
+            try { ctx.close(); } catch (e) {}
+            resolve();
+          }, 520);
+        } catch (e) {
+          resolve();
+        }
+      });
+    }
+
+    async function renderMusicTrackToMP3(trackId) {
+      const track = INTRO_MUSIC_TRACKS.find(t => t.id === trackId);
+      if (!track || track.id === "none" || !track.notes.length) {
+        showToast("Hãy chọn 1 bản nhạc dạo trước khi tải MP3.", "warning");
+        return;
+      }
+      if (!window.lamejs) {
+        showToast("Bộ nén MP3 (lamejs) chưa tải được. Vui lòng kiểm tra kết nối mạng.", "error");
+        return;
+      }
+      const sr = 24000;
+      const numSamples = Math.ceil(track.duration * sr);
+      const offline = new OfflineAudioContext(1, numSamples, sr);
+      const master = offline.createGain();
+      master.gain.setValueAtTime(state.musicVolume * 0.9, 0);
+      master.connect(offline.destination);
+
+      track.notes.forEach(n => {
+        const osc = offline.createOscillator();
+        const g = offline.createGain();
+        osc.type = track.wave || "sine";
+        osc.frequency.setValueAtTime(n.f, n.t);
+        const peak = n.g || 0.2;
+        g.gain.setValueAtTime(0.0001, n.t);
+        g.gain.exponentialRampToValueAtTime(peak, n.t + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0001, Math.min(track.duration, n.t + n.d));
+        osc.connect(g);
+        g.connect(master);
+        osc.start(n.t);
+        osc.stop(Math.min(track.duration, n.t + n.d + 0.05));
+      });
+
+      const buf = await offline.startRendering();
+      const floatSamples = buf.getChannelData(0);
+      const bitrate = parseInt(document.getElementById("mp3-bitrate").value, 10) || 64;
+      const mp3Blob = encodeFloat32ToMP3(floatSamples, sr, bitrate);
+      downloadBlob(mp3Blob, `nhac_dao_${track.id}.mp3`);
+      showToast(`Đã tải nhạc dạo MP3 (${Math.round(mp3Blob.size / 1024)} KB)!`, "success");
+    }
+
+    function encodeFloat32ToMP3(floatSamples, sampleRate, bitrateKbps = 64) {
+      const pcm = new Int16Array(floatSamples.length);
+      for (let i = 0; i < floatSamples.length; i++) {
+        const s = Math.max(-1, Math.min(1, floatSamples[i]));
+        pcm[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+      }
+      const encoder = new lamejs.Mp3Encoder(1, sampleRate, bitrateKbps);
+      const chunkSize = 1152;
+      const mp3Chunks = [];
+      for (let i = 0; i < pcm.length; i += chunkSize) {
+        const sub = pcm.subarray(i, i + chunkSize);
+        const out = encoder.encodeBuffer(sub);
+        if (out.length > 0) mp3Chunks.push(out);
+      }
+      const end = encoder.flush();
+      if (end.length > 0) mp3Chunks.push(end);
+      return new Blob(mp3Chunks, { type: "audio/mp3" });
+    }
+
+    async function convertWebMBlobToMP3(webmBlob, bitrateKbps = 64) {
+      const arrayBuf = await webmBlob.arrayBuffer();
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AudioCtx();
+      const decoded = await ctx.decodeAudioData(arrayBuf);
+      try { ctx.close(); } catch (e) {}
+
+      // Apply subtle broadcast voice filter (removes low rumble, warms vocal clarity)
+      const sr = decoded.sampleRate;
+      const offline = new OfflineAudioContext(1, decoded.length, sr);
+      const srcNode = offline.createBufferSource();
+      srcNode.buffer = decoded;
+
+      const hp = offline.createBiquadFilter();
+      hp.type = "highpass";
+      hp.frequency.value = 80;
+
+      const presence = offline.createBiquadFilter();
+      presence.type = "peaking";
+      presence.frequency.value = 2800;
+      presence.Q.value = 1.1;
+      presence.gain.value = 2.2;
+
+      const comp = offline.createDynamicsCompressor();
+      comp.threshold.value = -18;
+      comp.knee.value = 18;
+      comp.ratio.value = 3;
+      comp.attack.value = 0.01;
+      comp.release.value = 0.15;
+
+      srcNode.connect(hp);
+      hp.connect(presence);
+      presence.connect(comp);
+      comp.connect(offline.destination);
+      srcNode.start(0);
+
+      const processed = await offline.startRendering();
+      return encodeFloat32ToMP3(processed.getChannelData(0), sr, bitrateKbps);
+    }
+
+    // =========================================================================
+    // 8. EQUALIZER & PLAYBACK ENGINE (MULTI-PART, NO INTRO ON LISTEN 2)
+    // =========================================================================
+    function initEqualizer() {
+      const container = document.getElementById("eq-container");
+      container.innerHTML = "";
+      for (let i = 0; i < 18; i++) {
+        const bar = document.createElement("div");
+        bar.className = "eq-bar";
+        bar.style.height = "8px";
+        container.appendChild(bar);
+      }
+    }
+
+    function setEqualizerActive(active) {
+      const bars = document.querySelectorAll(".eq-bar");
+      if (state.eqTimer) {
+        clearInterval(state.eqTimer);
+        state.eqTimer = null;
+      }
+      if (!active) {
+        bars.forEach(b => b.style.height = "8px");
+        return;
+      }
+      state.eqTimer = setInterval(() => {
+        bars.forEach((b, i) => {
+          const wave = Math.sin(Date.now() / 180 + i * 0.6) * 0.5 + 0.5;
+          b.style.height = `${Math.round(10 + wave * 38 + Math.random() * 12)}px`;
+        });
+      }, 110);
+    }
+
+    function buildQueue() {
+      const queue = [];
+      const partsToPlay = state.playAllParts ? state.parts : [getActivePart()];
+
+      partsToPlay.forEach((part, pIdx) => {
+        const lines = ensureSpeakersSynced(part);
+        const includeMusic = state.introMusicId !== "none" && (pIdx === 0 || state.musicEachPart);
+
+        if (includeMusic) {
+          const track = INTRO_MUSIC_TRACKS.find(t => t.id === state.introMusicId);
+          queue.push({
+            type: "music",
+            trackId: state.introMusicId,
+            phase: `${part.name} • Nhạc dạo`,
+            speaker: "Nhạc mở đầu",
+            text: track ? track.name : "Intro music",
+            pauseAfter: 0.6,
+            partId: part.id,
+            lineId: null
+          });
+        }
+
+        // LISTEN 1 INTRO ONLY (never repeated on Listen 2!)
+        if (part.includeIntro && (part.introText || "").trim()) {
+          queue.push({
+            type: "speak",
+            phase: `${part.name} • Lời dẫn`,
+            speaker: "Giọng dẫn",
+            text: part.introText.trim(),
+            voiceId: part.narratorVoiceId,
+            ratePct: Number(part.narratorRate) || 0,
+            pitch: 1.0,
+            pauseAfter: Number(part.introPause) || 0,
+            chimeBefore: !includeMusic,
+            partId: part.id,
+            lineId: null
+          });
+        }
+
+        // LISTEN 1 CONTENT
+        lines.forEach((line, i) => {
+          const spCfg = part.speakers[line.speaker] || {};
+          queue.push({
+            type: "speak",
+            phase: part.readTwice ? `${part.name} • Lần 1` : part.name,
+            speaker: line.speaker,
+            text: line.text,
+            voiceId: spCfg.voiceId || part.narratorVoiceId,
+            ratePct: Number(spCfg.ratePct) || 0,
+            pitch: Number(spCfg.pitch) || 1.0,
+            pauseAfter: i === lines.length - 1 ? 0 : Number(part.turnPause || 0.8),
+            chimeBefore: false,
+            partId: part.id,
+            lineId: line.id
+          });
+        });
+
+        // LISTEN 2: NO INTRO / LEAD-IN FROM LISTEN 1!
+        if (part.readTwice && lines.length > 0) {
+          if (part.useTransition && (part.transitionText || "").trim()) {
+            queue.push({
+              type: "speak",
+              phase: `${part.name} • Báo lần 2`,
+              speaker: "Giọng dẫn",
+              text: part.transitionText.trim(),
+              voiceId: part.narratorVoiceId,
+              ratePct: Number(part.narratorRate) || 0,
+              pitch: 1.0,
+              pauseAfter: Number(part.betweenPause) || 4,
+              chimeBefore: true,
+              partId: part.id,
+              lineId: null
+            });
+          } else {
+            queue.push({
+              type: "pause",
+              phase: `${part.name} • Nghỉ trước lần 2`,
+              speaker: "Khoảng nghỉ",
+              text: `Chờ ${part.betweenPause} giây trước khi nghe lại...`,
+              pauseAfter: Number(part.betweenPause) || 4,
+              chimeBefore: true,
+              partId: part.id,
+              lineId: null
+            });
+          }
+
+          lines.forEach((line, i) => {
+            const spCfg = part.speakers[line.speaker] || {};
+            queue.push({
+              type: "speak",
+              phase: `${part.name} • Lần 2`,
+              speaker: line.speaker,
+              text: line.text,
+              voiceId: spCfg.voiceId || part.narratorVoiceId,
+              ratePct: Number(spCfg.ratePct) || 0,
+              pitch: Number(spCfg.pitch) || 1.0,
+              pauseAfter: i === lines.length - 1 ? 0 : Number(part.turnPause || 0.8),
+              chimeBefore: false,
+              partId: part.id,
+              lineId: line.id
+            });
+          });
+        }
+
+        // Pause between Parts
+        if (pIdx < partsToPlay.length - 1) {
+          queue.push({
+            type: "pause",
+            phase: "Chuyển Part",
+            speaker: `Chuyển sang ${partsToPlay[pIdx + 1].name}`,
+            text: `Nghỉ ${state.interPartPause} giây trước khi vào Part tiếp theo...`,
+            pauseAfter: Number(state.interPartPause) || 5,
+            chimeBefore: true,
+            partId: part.id,
+            lineId: null
+          });
+        }
+      });
+
+      return queue;
+    }
+
+    function updatePlayerUI() {
+      const statusDot = document.getElementById("status-dot");
+      const statusText = document.getElementById("status-text");
+      const playIcon = document.getElementById("play-icon");
+      const playBtn = document.getElementById("btn-play");
+
+      if (state.isRecording) {
+        statusDot.className = "w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse";
+        statusText.textContent = "Đang ghi âm MP3";
+      } else if (state.isPlaying && !state.isPaused) {
+        statusDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse";
+        statusText.textContent = "Đang phát";
+      } else if (state.isPaused) {
+        statusDot.className = "w-2.5 h-2.5 rounded-full bg-amber-400";
+        statusText.textContent = "Tạm dừng";
+      } else {
+        statusDot.className = "w-2.5 h-2.5 rounded-full bg-slate-500";
+        statusText.textContent = "Sẵn sàng";
+      }
+
+      playBtn.classList.toggle("pulse-ring", state.isPlaying && !state.isPaused);
+      playIcon.setAttribute("data-lucide", state.isPlaying && !state.isPaused ? "pause" : "play");
+
+      const total = state.queue.length;
+      const cur = total > 0 && state.queueIdx >= 0 ? Math.min(total, state.queueIdx + 1) : 0;
+      const pct = total > 0 ? Math.min(100, Math.round((cur / total) * 100)) : 0;
+      const showPos = (state.isPlaying || state.isPaused || state.queueIdx >= 0) && total > 0;
+      document.getElementById("progress-bar").style.width = `${showPos ? pct : 0}%`;
+      document.getElementById("progress-step").textContent = `Bước ${showPos ? cur : 0} / ${total}`;
+      document.getElementById("progress-pct").textContent = `${showPos ? pct : 0}%`;
+      const slider = document.getElementById("progress-slider");
+      if (slider && !state.isScrubbing) {
+        slider.max = Math.max(0, total - 1);
+        slider.value = showPos ? Math.max(0, state.queueIdx) : 0;
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function splitNaturalSentences(text) {
+      const cleaned = String(text || "").replace(/\s+/g, " ").trim();
+      if (!cleaned) return [];
+      // Split at sentence-ending punctuation while keeping punctuation attached
+      const parts = cleaned.match(/[^.!?]+[.!?]*/g) || [cleaned];
+      return parts.map(p => p.trim()).filter(Boolean);
+    }
+
+    function speakOneUtterance(chunk, resolved, ratePct, pitch) {
+      return new Promise(resolve => {
+        if (!synth) { resolve(); return; }
+        try {
+          const utter = new SpeechSynthesisUtterance(chunk);
+          if (resolved.voice) utter.voice = resolved.voice;
+          utter.lang = resolved.lang || "en-GB";
+          const totalRatePct = Number(ratePct || 0) + Number(resolved.rateOffset || 0);
+          utter.rate = Math.max(0.72, Math.min(1.28, 1 + totalRatePct / 100));
+          utter.pitch = Math.max(0.82, Math.min(1.18, Number(pitch || 1.0) * (resolved.pitchMul || 1.0)));
+          utter.onend = () => resolve();
+          utter.onerror = () => resolve();
+          synth.speak(utter);
+        } catch (e) {
+          resolve();
+        }
+      });
+    }
+
+    async function fetchStudioTTSBuffer(text, voiceOptionId, ratePct = 0) {
+      const apiKey = state.aiApiKey.trim();
+      if (!apiKey) throw new Error("Chưa nhập OpenAI API Key");
+      const optObj = state.voiceOptions.find(v => v.id === voiceOptionId);
+      const apiVoiceName = (optObj && optObj.apiVoice) || "sage";
+      const vObj = { apiVoice: apiVoiceName };
+      const speed = Math.max(0.7, Math.min(1.3, 1 + (Number(ratePct) || 0) / 100));
+      const key = `${vObj.apiVoice}__${speed.toFixed(2)}__${text}`;
+      if (ttsAudioCache.has(key)) return ttsAudioCache.get(key);
+
+      const resp = await fetch("https://api.openai.com/v1/audio/speech", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${apiKey}`
+        },
+        body: JSON.stringify({
+          model: "gpt-4o-mini-tts",
+          voice: vObj.apiVoice,
+          input: text,
+          speed: speed,
+          response_format: "mp3"
+        })
+      });
+      if (!resp.ok) {
+        let msg = `Lỗi API (${resp.status})`;
+        try {
+          const errJson = await resp.json();
+          if (errJson && errJson.error && errJson.error.message) msg = errJson.error.message;
+        } catch (e) {}
+        throw new Error(msg);
+      }
+      const buf = await resp.arrayBuffer();
+      ttsAudioCache.set(key, buf);
+      return buf;
+    }
+
+    async function playStudioAudioBuffer(arrayBuf) {
+      return new Promise(resolve => {
+        try {
+          if (currentHtmlAudio) {
+            currentHtmlAudio.pause();
+            currentHtmlAudio = null;
+          }
+          const blob = new Blob([arrayBuf], { type: "audio/mp3" });
+          const url = URL.createObjectURL(blob);
+          const audio = new Audio(url);
+          currentHtmlAudio = audio;
+          audio.onended = () => {
+            URL.revokeObjectURL(url);
+            if (currentHtmlAudio === audio) currentHtmlAudio = null;
+            resolve();
+          };
+          audio.onerror = () => {
+            URL.revokeObjectURL(url);
+            if (currentHtmlAudio === audio) currentHtmlAudio = null;
+            resolve();
+          };
+          audio.play().catch(() => resolve());
+        } catch (e) {
+          resolve();
+        }
+      });
+    }
+
+    function stopCurrentHtmlAudio() {
+      if (currentHtmlAudio) {
+        try { currentHtmlAudio.pause(); } catch (e) {}
+        currentHtmlAudio = null;
+      }
+    }
+
+    async function speakText(text, catalogVoiceId, ratePct = 0, pitch = 1.0) {
+      // If Studio AI (OpenAI TTS) mode is enabled with API key -> REAL human voice on EVERY browser!
+      if (state.aiMode === "openai" && state.aiApiKey.trim()) {
+        try {
+          const buf = await fetchStudioTTSBuffer(text, catalogVoiceId, ratePct);
+          await playStudioAudioBuffer(buf);
+          return;
+        } catch (err) {
+          showToast(`Lỗi giọng AI: ${err.message}. Tạm chuyển sang giọng trình duyệt.`, "warning");
+        }
+      }
+      if (!synth) return;
+      try { synth.cancel(); } catch (e) {}
+      const resolved = resolveOSVoiceForCatalog(catalogVoiceId);
+      const sentences = state.naturalProsody ? splitNaturalSentences(text) : [String(text || "").trim()].filter(Boolean);
+      for (let i = 0; i < sentences.length; i++) {
+        await new Promise(r => setTimeout(r, 30));
+        await speakOneUtterance(sentences[i], resolved, ratePct, pitch);
+        if (i < sentences.length - 1) {
+          // Natural human breath pause between sentences (260ms)
+          await new Promise(r => setTimeout(r, 260));
+        }
+      }
+    }
+
+    async function runQueueStep() {
+      if (!state.isPlaying || state.isPaused) return;
+      if (state.queueIdx < 0 || state.queueIdx >= state.queue.length) {
+        finishPlayback();
+        return;
+      }
+
+      const item = state.queue[state.queueIdx];
+      state.activePartId = item.partId;
+      state.activeLineId = item.lineId;
+      document.getElementById("phase-badge").textContent = item.phase;
+      document.getElementById("now-speaker").textContent = item.speaker;
+      document.getElementById("now-line").textContent = item.text;
+      renderBubblePreview();
+      updatePlayerUI();
+
+      if (item.type === "music") {
+        setEqualizerActive(true);
+        await playIntroMusic(item.trackId);
+        setEqualizerActive(false);
+      } else if (item.type === "speak") {
+        if (item.chimeBefore) {
+          await playChime();
+          if (!state.isPlaying || state.isPaused) return;
+        }
+        setEqualizerActive(true);
+        await speakText(item.text, item.voiceId, item.ratePct, item.pitch);
+        setEqualizerActive(false);
+      } else if (item.type === "pause") {
+        if (item.chimeBefore) {
+          await playChime();
+          if (!state.isPlaying || state.isPaused) return;
+        }
+      }
+
+      if (!state.isPlaying || state.isPaused) return;
+      const pauseMs = Math.max(0, Math.round((item.pauseAfter || 0) * 1000));
+      if (pauseMs > 0) {
+        await new Promise(resolve => {
+          state.waitTimer = setTimeout(resolve, pauseMs);
+        });
+      }
+      if (!state.isPlaying || state.isPaused) return;
+      state.queueIdx++;
+      runQueueStep();
+    }
+
+    function generateAndPreview() {
+      if (!synth) {
+        showToast("Trình duyệt không hỗ trợ đọc giọng nói trực tiếp.", "error");
+        return;
+      }
+      stopPlayback();
+      const built = buildQueue();
+      if (built.length === 0) {
+        showToast("Vui lòng nhập lời giới thiệu hoặc kịch bản trước khi tạo bài nghe.", "warning");
+        return;
+      }
+      state.queue = built;
+      state.queueIdx = 0;
+      state.isPlaying = true;
+      state.isPaused = false;
+
+      const partCount = state.playAllParts ? state.parts.length : 1;
+      const summaryBox = document.getElementById("generated-summary");
+      const summaryTxt = document.getElementById("generated-summary-text");
+      if (summaryBox && summaryTxt) {
+        summaryTxt.textContent = `Đã tạo: ${partCount} Part • ${built.length} đoạn`;
+        summaryBox.classList.remove("hidden");
+      }
+
+      updatePlayerUI();
+      showToast(`Đã tạo bài nghe (${partCount} Part, ${built.length} đoạn) — đang phát nghe thử!`, "success");
+      runQueueStep();
+    }
+
+    function startPlayback() {
+      if (!synth) {
+        showToast("Trình duyệt không hỗ trợ đọc giọng nói trực tiếp.", "error");
+        return;
+      }
+      if (state.isPaused) {
+        state.isPaused = false;
+        state.isPlaying = true;
+        updatePlayerUI();
+        runQueueStep();
+        return;
+      }
+      if (state.isPlaying) {
+        state.isPaused = true;
+        stopIntroMusic();
+        stopCurrentHtmlAudio();
+        if (state.waitTimer) clearTimeout(state.waitTimer);
+        try { synth.cancel(); } catch (e) {}
+        setEqualizerActive(false);
+        updatePlayerUI();
+        return;
+      }
+      state.queue = buildQueue();
+      if (state.queue.length === 0) {
+        showToast("Chưa có nội dung để phát.", "warning");
+        return;
+      }
+      state.queueIdx = 0;
+      state.isPlaying = true;
+      state.isPaused = false;
+      updatePlayerUI();
+      runQueueStep();
+    }
+
+    function stopPlayback() {
+      state.isPlaying = false;
+      state.isPaused = false;
+      state.activeLineId = null;
+      state.activePartId = null;
+      stopIntroMusic();
+      stopCurrentHtmlAudio();
+      if (state.waitTimer) {
+        clearTimeout(state.waitTimer);
+        state.waitTimer = null;
+      }
+      try { if (synth) synth.cancel(); } catch (e) {}
+      setEqualizerActive(false);
+      document.getElementById("phase-badge").textContent = "Đã dừng";
+      document.getElementById("now-speaker").textContent = "English Listening Studio";
+      document.getElementById("now-line").textContent = "Nhấn nút Phát để bắt đầu lại bài nghe.";
+      renderBubblePreview();
+      updatePlayerUI();
+
+      if (state.isRecording) stopRecording();
+    }
+
+    function finishPlayback() {
+      const wasRecording = state.isRecording;
+      state.isPlaying = false;
+      state.isPaused = false;
+      state.activeLineId = null;
+      state.activePartId = null;
+      setEqualizerActive(false);
+      document.getElementById("phase-badge").textContent = "Hoàn tất";
+      document.getElementById("now-speaker").textContent = "Hoàn thành bài nghe";
+      document.getElementById("now-line").textContent = "Đã phát xong toàn bộ nội dung.";
+      document.getElementById("progress-bar").style.width = "100%";
+      document.getElementById("progress-pct").textContent = "100%";
+      renderBubblePreview();
+      updatePlayerUI();
+
+      if (wasRecording) {
+        stopRecording();
+      } else {
+        showToast("Đã phát xong toàn bộ bài nghe!", "success");
+      }
+    }
+
+    // =========================================================================
+    // 9. TAB RECORDING -> DIRECT MP3 EXPORT
+    // =========================================================================
+    async function exportDirectStudioMP3() {
+      const queue = buildQueue();
+      if (!queue.length) {
+        showToast("Chưa có nội dung để xuất MP3.", "warning");
+        return;
+      }
+      if (!window.lamejs) {
+        showToast("Bộ nén MP3 (lamejs) chưa tải được. Vui lòng kiểm tra Internet.", "error");
+        return;
+      }
+      const statusBox = document.getElementById("encode-status");
+      const statusTxt = document.getElementById("encode-status-text");
+      statusBox.classList.remove("hidden");
+      try {
+        const sr = 24000;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const decodeCtx = new AudioCtx();
+        const segments = [];
+        let totalSamples = 0;
+
+        for (let i = 0; i < queue.length; i++) {
+          const item = queue[i];
+          statusTxt.textContent = `Đang tạo âm thanh AI (${i + 1}/${queue.length}): ${item.speaker}...`;
+
+          if (item.type === "music") {
+            const track = INTRO_MUSIC_TRACKS.find(t => t.id === item.trackId);
+            if (track && track.notes && track.notes.length) {
+              const mSamples = Math.ceil(track.duration * sr);
+              const off = new OfflineAudioContext(1, mSamples, sr);
+              const master = off.createGain();
+              master.gain.setValueAtTime(state.musicVolume * 0.9, 0);
+              master.connect(off.destination);
+              track.notes.forEach(n => {
+                const osc = off.createOscillator();
+                const g = off.createGain();
+                osc.type = track.wave || "sine";
+                osc.frequency.setValueAtTime(n.f, n.t);
+                g.gain.setValueAtTime(0.0001, n.t);
+                g.gain.exponentialRampToValueAtTime(n.g || 0.2, n.t + 0.04);
+                g.gain.exponentialRampToValueAtTime(0.0001, Math.min(track.duration, n.t + n.d));
+                osc.connect(g);
+                g.connect(master);
+                osc.start(n.t);
+                osc.stop(Math.min(track.duration, n.t + n.d + 0.05));
+              });
+              const mbuf = await off.startRendering();
+              const arr = mbuf.getChannelData(0);
+              segments.push(arr);
+              totalSamples += arr.length;
+            }
+          } else if (item.type === "speak") {
+            const mp3Bytes = await fetchStudioTTSBuffer(item.text, item.voiceId, item.ratePct);
+            const decoded = await decodeCtx.decodeAudioData(mp3Bytes.slice(0));
+            const off = new OfflineAudioContext(1, Math.ceil(decoded.duration * sr), sr);
+            const sNode = off.createBufferSource();
+            sNode.buffer = decoded;
+            sNode.connect(off.destination);
+            sNode.start(0);
+            const resamp = await off.startRendering();
+            const arr = resamp.getChannelData(0);
+            segments.push(arr);
+            totalSamples += arr.length;
+          }
+
+          if (item.pauseAfter > 0) {
+            const silLen = Math.round(item.pauseAfter * sr);
+            segments.push(new Float32Array(silLen));
+            totalSamples += silLen;
+          }
+        }
+        try { decodeCtx.close(); } catch (e) {}
+
+        statusTxt.textContent = "Đang ghép & nén file MP3 chất lượng cao...";
+        const merged = new Float32Array(totalSamples);
+        let offset = 0;
+        for (const seg of segments) {
+          merged.set(seg, offset);
+          offset += seg.length;
+        }
+        const bitrate = parseInt(document.getElementById("mp3-bitrate").value, 10) || 64;
+        const mp3Blob = encodeFloat32ToMP3(merged, sr, bitrate);
+        const kb = Math.round(mp3Blob.size / 1024);
+        downloadBlob(mp3Blob, `english_listening_studio_${bitrate}k_${Date.now()}.mp3`);
+        showToast(`Đã xuất MP3 người thật thành công! Dung lượng: ${kb > 1024 ? (kb / 1024).toFixed(2) + " MB" : kb + " KB"}`, "success");
+      } catch (err) {
+        showToast(`Không thể xuất MP3 AI: ${err.message}`, "error");
+      } finally {
+        statusBox.classList.add("hidden");
+      }
+    }
+
+    async function startRecordToMP3() {
+      if (state.aiMode === "openai" && state.aiApiKey.trim()) {
+        await exportDirectStudioMP3();
+        return;
+      }
+      if (state.isRecording) {
+        stopPlayback();
+        return;
+      }
+      state.queue = buildQueue();
+      if (state.queue.length === 0) {
+        showToast("Chưa có kịch bản để xuất MP3.", "warning");
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+        showToast("Trình duyệt này không hỗ trợ xuất MP3 trực tiếp. Vui lòng mở bằng Chrome hoặc Microsoft Edge trên máy tính.", "warning");
+        return;
+      }
+      try {
+        showToast("Chọn Tab hiện tại và tích 'Share tab audio' để tự động xuất MP3.", "info");
+        const stream = await navigator.mediaDevices.getDisplayMedia({
+          video: true,
+          audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+        });
+        const audioTracks = stream.getAudioTracks();
+        if (audioTracks.length === 0) {
+          stream.getTracks().forEach(t => t.stop());
+          showToast("Bạn chưa tích chọn 'Share tab audio'. Vui lòng thử lại.", "warning");
+          return;
+        }
+        const audioOnlyStream = new MediaStream(audioTracks);
+        state.captureStream = stream;
+        state.recordedChunks = [];
+        const mimeType = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+          ? "audio/webm;codecs=opus"
+          : "audio/webm";
+        const recorder = new MediaRecorder(audioOnlyStream, { mimeType });
+        state.mediaRecorder = recorder;
+
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) state.recordedChunks.push(e.data);
+        };
+        recorder.onstop = async () => {
+          if (state.captureStream) {
+            state.captureStream.getTracks().forEach(t => t.stop());
+            state.captureStream = null;
+          }
+          state.isRecording = false;
+          updatePlayerUI();
+
+          if (state.recordedChunks.length === 0) return;
+          const webmBlob = new Blob(state.recordedChunks, { type: mimeType });
+          const bitrate = parseInt(document.getElementById("mp3-bitrate").value, 10) || 64;
+
+          const statusBox = document.getElementById("encode-status");
+          const statusTxt = document.getElementById("encode-status-text");
+          statusBox.classList.remove("hidden");
+          statusTxt.textContent = `Đang nén MP3 (${bitrate} kbps Mono) cho dung lượng nhỏ gọn...`;
+
+          try {
+            if (window.lamejs) {
+              const mp3Blob = await convertWebMBlobToMP3(webmBlob, bitrate);
+              const kb = Math.round(mp3Blob.size / 1024);
+              downloadBlob(mp3Blob, `english_listening_${bitrate}k_${Date.now()}.mp3`);
+              showToast(`Xuất MP3 thành công! Dung lượng: ${kb > 1024 ? (kb / 1024).toFixed(2) + " MB" : kb + " KB"}`, "success");
+            } else {
+              downloadBlob(webmBlob, `english_listening_${Date.now()}.webm`);
+              showToast("Đã lưu file .webm (chưa tải được thư viện nén MP3).", "warning");
+            }
+          } catch (err) {
+            downloadBlob(webmBlob, `english_listening_${Date.now()}.webm`);
+            showToast("Không nén được MP3, đã lưu bản gốc .webm.", "warning");
+          } finally {
+            statusBox.classList.add("hidden");
+          }
+        };
+
+        recorder.start();
+        state.isRecording = true;
+        state.queueIdx = 0;
+        state.isPlaying = true;
+        state.isPaused = false;
+        updatePlayerUI();
+        runQueueStep();
+      } catch (err) {
+        state.isRecording = false;
+        updatePlayerUI();
+        showToast("Đã hủy ghi âm hoặc trình duyệt không cho phép chia sẻ âm thanh tab.", "warning");
+      }
+    }
+
+    function stopRecording() {
+      if (state.mediaRecorder && state.mediaRecorder.state !== "inactive") {
+        try { state.mediaRecorder.stop(); } catch (e) {}
+      }
+    }
+
+    // =========================================================================
+    // 10. EXPORTS: FAST PARALLEL EDGE-TTS PYTHON MP3 GENERATOR + TXT + JSON
+    // =========================================================================
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        a.remove();
+        URL.revokeObjectURL(url);
+      }, 300);
+    }
+
+    function exportFastEdgeTTSPython() {
+      const bitrate = parseInt(document.getElementById("mp3-bitrate").value, 10) || 64;
+      const partsToExport = state.playAllParts ? state.parts : [getActivePart()];
+      const selectedMusic = INTRO_MUSIC_TRACKS.find(t => t.id === state.introMusicId) || INTRO_MUSIC_TRACKS[0];
+
+      const payload = {
+        bitrate: `${bitrate}k`,
+        sampleRate: 24000,
+        interPartPauseMs: Math.round((Number(state.interPartPause) || 5) * 1000),
+        musicEachPart: state.musicEachPart,
+        musicVolume: state.musicVolume,
+        musicTrack: selectedMusic,
+        parts: partsToExport.map(p => {
+          const lines = ensureSpeakersSynced(p);
+          return {
+            name: p.name,
+            includeIntro: !!p.includeIntro,
+            introText: (p.introText || "").trim(),
+            introVoice: p.narratorVoiceId,
+            introRate: `${Number(p.narratorRate) >= 0 ? "+" : ""}${Number(p.narratorRate)}%`,
+            introPauseMs: Math.round((Number(p.introPause) || 0) * 1000),
+            readTwice: !!p.readTwice,
+            useTransition: !!p.useTransition,
+            transitionText: (p.transitionText || "Now, listen again.").trim(),
+            betweenPauseMs: Math.round((Number(p.betweenPause) || 4) * 1000),
+            turnPauseMs: Math.round((Number(p.turnPause) || 0.8) * 1000),
+            speakers: p.speakers,
+            lines
+          };
+        })
+      };
+
+      const pyCode = `#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+English Listening Studio V3.0 - Tao MP3 SIEU TOC (Da luong + Nen Gon)
+- Ho tro nhieu Part trong 1 file MP3 duy nhat
+- Tich hop 30 giong AI chuan Microsoft Neural (15 Nam / 15 Nu)
+- Tu dong tong hop nhac dao mo dau (5-8s) bang Python thuan
+- Lan nghe 2 KHONG lap lai cau dan cua lan 1
+- Chay song song 6 luong (nhanh hon 4-6 lan), xuat Mono ${bitrate}kbps dung luong sieu nho!
+
+Cai dat lan dau:
+  pip install edge-tts pydub
+  (Can cai ffmpeg tren may de ghep va nen file MP3)
+
+Chay:
+  python generate_listening_mp3_v3.py
+"""
+import asyncio
+import json
+import math
+import os
+import struct
+import tempfile
+import time
+import wave
+import edge_tts
+from pydub import AudioSegment
+
+CONFIG = json.loads(r'''${JSON.stringify(payload, null, 2)}''')
+OUTPUT_FILE = "english_listening_v3.mp3"
+MAX_CONCURRENT = 6
+
+def build_intro_music_wav(track, out_wav, volume=0.65, sr=24000):
+    if not track or track.get("id") == "none" or not track.get("notes"):
+        return None
+    dur = float(track.get("duration", 6.0))
+    total = int(dur * sr)
+    buf = [0.0] * total
+    wave_type = track.get("wave", "sine")
+    for note in track["notes"]:
+        freq = float(note["f"])
+        t0 = float(note["t"])
+        nd = float(note["d"])
+        peak = float(note.get("g", 0.2)) * volume
+        i0 = int(t0 * sr)
+        i1 = min(total, int((t0 + nd) * sr))
+        for i in range(i0, i1):
+            lt = (i - i0) / sr
+            attack = min(1.0, lt / 0.04)
+            decay = max(0.0, 1.0 - (lt / max(nd, 0.05))) ** 1.6
+            env = attack * decay
+            phase = 2.0 * math.pi * freq * lt
+            if wave_type == "triangle":
+                val = (2.0 / math.pi) * math.asin(math.sin(phase))
+            else:
+                val = math.sin(phase)
+            buf[i] += val * peak * env
+    with wave.open(out_wav, "w") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        frames = bytearray()
+        for s in buf:
+            s = max(-0.98, min(0.98, s))
+            frames += struct.pack("<h", int(s * 32767))
+        wf.writeframes(frames)
+    return out_wav
+
+async def synth_one(sem, text, voice, rate, out_path):
+    async with sem:
+        comm = edge_tts.Communicate(text, voice=voice, rate=rate)
+        await comm.save(out_path)
+
+async def main():
+    t_start = time.time()
+    sem = asyncio.Semaphore(MAX_CONCURRENT)
+    with tempfile.TemporaryDirectory() as tmp:
+        # 1. Collect all unique TTS jobs across all parts (deduplicated -> faster!)
+        jobs = {}
+        tasks = []
+        for p in CONFIG["parts"]:
+            if p["includeIntro"] and p["introText"]:
+                k = (p["introText"], p["introVoice"], p["introRate"])
+                if k not in jobs:
+                    fp = os.path.join(tmp, f"tts_{len(jobs)}.mp3")
+                    jobs[k] = fp
+                    tasks.append(synth_one(sem, k[0], k[1], k[2], fp))
+            if p["readTwice"] and p["useTransition"] and p["transitionText"]:
+                k = (p["transitionText"], p["introVoice"], p["introRate"])
+                if k not in jobs:
+                    fp = os.path.join(tmp, f"tts_{len(jobs)}.mp3")
+                    jobs[k] = fp
+                    tasks.append(synth_one(sem, k[0], k[1], k[2], fp))
+            for line in p["lines"]:
+                sp = p["speakers"].get(line["speaker"], {})
+                voice = sp.get("voiceId", p["introVoice"])
+                rp = int(sp.get("ratePct", 0))
+                rate = f"{'+' if rp >= 0 else ''}{rp}%"
+                k = (line["text"], voice, rate)
+                if k not in jobs:
+                    fp = os.path.join(tmp, f"tts_{len(jobs)}.mp3")
+                    jobs[k] = fp
+                    tasks.append(synth_one(sem, k[0], k[1], k[2], fp))
+
+        print(f"Dang tao {len(tasks)} doan giong doc song song ({MAX_CONCURRENT} luong)...")
+        await asyncio.gather(*tasks)
+
+        # 2. Build intro music once
+        music_seg = None
+        music_wav = build_intro_music_wav(CONFIG["musicTrack"], os.path.join(tmp, "intro_music.wav"), CONFIG["musicVolume"])
+        if music_wav:
+            music_seg = AudioSegment.from_wav(music_wav)
+
+        # 3. Assemble all parts (NO intro on Listen 2!)
+        combined = AudioSegment.silent(duration=250)
+        for p_idx, p in enumerate(CONFIG["parts"]):
+            if music_seg and (p_idx == 0 or CONFIG["musicEachPart"]):
+                combined += music_seg + AudioSegment.silent(duration=500)
+
+            if p["includeIntro"] and p["introText"]:
+                k = (p["introText"], p["introVoice"], p["introRate"])
+                combined += AudioSegment.from_mp3(jobs[k])
+                if p["introPauseMs"] > 0:
+                    combined += AudioSegment.silent(duration=p["introPauseMs"])
+
+            # Listen 1
+            for i, line in enumerate(p["lines"]):
+                sp = p["speakers"].get(line["speaker"], {})
+                voice = sp.get("voiceId", p["introVoice"])
+                rp = int(sp.get("ratePct", 0))
+                rate = f"{'+' if rp >= 0 else ''}{rp}%"
+                combined += AudioSegment.from_mp3(jobs[(line["text"], voice, rate)])
+                if i < len(p["lines"]) - 1 and p["turnPauseMs"] > 0:
+                    combined += AudioSegment.silent(duration=p["turnPauseMs"])
+
+            # Listen 2 (NO intro!)
+            if p["readTwice"] and p["lines"]:
+                combined += AudioSegment.silent(duration=1000)
+                if p["useTransition"] and p["transitionText"]:
+                    k = (p["transitionText"], p["introVoice"], p["introRate"])
+                    combined += AudioSegment.from_mp3(jobs[k])
+                if p["betweenPauseMs"] > 0:
+                    combined += AudioSegment.silent(duration=p["betweenPauseMs"])
+                for i, line in enumerate(p["lines"]):
+                    sp = p["speakers"].get(line["speaker"], {})
+                    voice = sp.get("voiceId", p["introVoice"])
+                    rp = int(sp.get("ratePct", 0))
+                    rate = f"{'+' if rp >= 0 else ''}{rp}%"
+                    combined += AudioSegment.from_mp3(jobs[(line["text"], voice, rate)])
+                    if i < len(p["lines"]) - 1 and p["turnPauseMs"] > 0:
+                        combined += AudioSegment.silent(duration=p["turnPauseMs"])
+
+            if p_idx < len(CONFIG["parts"]) - 1:
+                combined += AudioSegment.silent(duration=CONFIG["interPartPauseMs"])
+
+        # 4. Optimize for crisp speech & small file size
+        combined = combined.set_channels(1).set_frame_rate(CONFIG["sampleRate"])
+        combined.export(OUTPUT_FILE, format="mp3", bitrate=CONFIG["bitrate"])
+        size_kb = os.path.getsize(OUTPUT_FILE) / 1024
+        print(f"HOAN TAT trong {time.time() - t_start:.1f}s! File: {OUTPUT_FILE} ({size_kb:.0f} KB)")
+
+if __name__ == "__main__":
+    asyncio.run(main())
+`;
+
+      downloadBlob(new Blob([pyCode], { type: "text/x-python;charset=utf-8" }), "generate_listening_mp3_v3.py");
+      showToast(`Đã tải script MP3 siêu tốc (đa luồng, ${bitrate}kbps Mono, đủ ${partsToExport.length} Part)!`, "success");
+    }
+
+    function exportTxt() {
+      const content = state.parts.map(p => {
+        const blocks = [`=== ${p.name} ===`];
+        if (p.includeIntro && p.introText.trim()) blocks.push(`[INTRO]\n${p.introText.trim()}`);
+        blocks.push(`[SCRIPT]\n${(p.script || "").trim()}`);
+        return blocks.join("\n\n");
+      }).join("\n\n------------------------\n\n");
+      downloadBlob(new Blob([content], { type: "text/plain;charset=utf-8" }), "listening_multi_part.txt");
+      showToast("Đã lưu toàn bộ các Part ra file .TXT!", "success");
+    }
+
+    function exportJson() {
+      const data = {
+        version: "3.0",
+        introMusicId: state.introMusicId,
+        musicEachPart: state.musicEachPart,
+        musicVolume: state.musicVolume,
+        interPartPause: state.interPartPause,
+        playAllParts: state.playAllParts,
+        mp3Bitrate: state.mp3Bitrate,
+        parts: state.parts
+      };
+      downloadBlob(new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8" }), "listening_project_v3.json");
+      showToast("Đã lưu dự án đa Part (.JSON)!", "success");
+    }
+
+    async function handleFileImport(file) {
+      if (!file) return;
+      const ext = file.name.split(".").pop().toLowerCase();
+      const part = getActivePart();
+      try {
+        if (ext === "txt") {
+          part.script = await file.text();
+          syncFormFromActivePart();
+          showToast(`Đã mở file ${file.name} vào ${part.name}`, "success");
+        } else if (ext === "json") {
+          const data = JSON.parse(await file.text());
+          if (data.parts && Array.isArray(data.parts) && data.parts.length > 0) {
+            state.parts = data.parts;
+            state.activePartIdx = 0;
+            if (data.introMusicId) state.introMusicId = data.introMusicId;
+            if (typeof data.musicEachPart === "boolean") state.musicEachPart = data.musicEachPart;
+            if (data.musicVolume) state.musicVolume = data.musicVolume;
+            if (data.interPartPause) state.interPartPause = data.interPartPause;
+            document.getElementById("intro-music-select").value = state.introMusicId;
+            document.getElementById("chk-music-each-part").checked = state.musicEachPart;
+            document.getElementById("music-volume").value = Math.round(state.musicVolume * 100);
+            document.getElementById("music-volume-val").textContent = `${Math.round(state.musicVolume * 100)}%`;
+            document.getElementById("inter-part-pause").value = state.interPartPause;
+          } else if (data.script !== undefined) {
+            part.script = data.script;
+            if (data.introText !== undefined) part.introText = data.introText;
+          }
+          syncFormFromActivePart();
+          showToast(`Đã nạp dự án ${file.name}`, "success");
+        } else if (ext === "docx") {
+          if (!window.JSZip) {
+            showToast("Không đọc được DOCX khi mất mạng. Vui lòng lưu thành .TXT.", "warning");
+            return;
+          }
+          const zip = await JSZip.loadAsync(file);
+          const xmlFile = zip.file("word/document.xml");
+          if (!xmlFile) {
+            showToast("File DOCX không hợp lệ.", "error");
+            return;
+          }
+          const xmlStr = await xmlFile.async("string");
+          const xmlDoc = new DOMParser().parseFromString(xmlStr, "application/xml");
+          const lines = Array.from(xmlDoc.getElementsByTagName("w:p"))
+            .map(p => Array.from(p.getElementsByTagName("w:t")).map(t => t.textContent).join("").trim())
+            .filter(Boolean);
+          part.script = lines.join("\n\n");
+          syncFormFromActivePart();
+          showToast(`Đã trích xuất kịch bản vào ${part.name}`, "success");
+        }
+      } catch (e) {
+        showToast("Không thể đọc file này. Vui lòng kiểm tra định dạng.", "error");
+      }
+    }
+
+    // =========================================================================
+    // 11. EVENT BINDINGS
+    // =========================================================================
+    function bindEvents() {
+      // Multi-part events
+      document.getElementById("part-tabs").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-part-idx]");
+        if (!btn) return;
+        state.activePartIdx = parseInt(btn.dataset.partIdx, 10) || 0;
+        syncFormFromActivePart();
+      });
+
+      document.getElementById("btn-add-part").addEventListener("click", () => {
+        const num = state.parts.length + 1;
+        const p = createPart(`Part ${num}`, INTRO_TEMPLATES.mcq, `Speaker A: Hello! Welcome to Part ${num}.\n\nSpeaker B: Thank you! I'm happy to be here today.`);
+        state.parts.push(p);
+        state.activePartIdx = state.parts.length - 1;
+        syncFormFromActivePart();
+        showToast(`Đã thêm ${p.name}!`, "success");
+      });
+
+      document.getElementById("btn-dup-part").addEventListener("click", () => {
+        const src = getActivePart();
+        const copy = JSON.parse(JSON.stringify(src));
+        copy.id = "part_" + Date.now();
+        copy.name = `${src.name} (Bản sao)`;
+        state.parts.splice(state.activePartIdx + 1, 0, copy);
+        state.activePartIdx++;
+        syncFormFromActivePart();
+        showToast("Đã nhân bản Part hiện tại.", "success");
+      });
+
+      document.getElementById("btn-del-part").addEventListener("click", () => {
+        if (state.parts.length <= 1) return;
+        const removed = state.parts.splice(state.activePartIdx, 1)[0];
+        state.activePartIdx = Math.max(0, state.activePartIdx - 1);
+        syncFormFromActivePart();
+        showToast(`Đã xóa ${removed.name}.`, "info");
+      });
+
+      document.getElementById("part-name-input").addEventListener("input", (e) => {
+        const part = getActivePart();
+        part.name = e.target.value.trim() || `Part ${state.activePartIdx + 1}`;
+        document.getElementById("step1-part-tag").textContent = `(${part.name})`;
+        document.getElementById("step2-part-tag").textContent = `(${part.name})`;
+        renderPartTabs();
+      });
+
+      document.getElementById("inter-part-pause").addEventListener("input", (e) => {
+        state.interPartPause = Number(e.target.value) || 5;
+        updateAllStats();
+      });
+
+      document.getElementById("chk-all-parts").addEventListener("change", (e) => {
+        state.playAllParts = e.target.checked;
+        updateAllStats();
+      });
+
+      // Music events
+      document.getElementById("intro-music-select").addEventListener("change", (e) => {
+        state.introMusicId = e.target.value;
+        updateAllStats();
+      });
+      document.getElementById("chk-music-each-part").addEventListener("change", (e) => {
+        state.musicEachPart = e.target.checked;
+        updateAllStats();
+      });
+      document.getElementById("music-volume").addEventListener("input", (e) => {
+        const val = parseInt(e.target.value, 10) || 65;
+        state.musicVolume = val / 100;
+        document.getElementById("music-volume-val").textContent = `${val}%`;
+      });
+      document.getElementById("btn-preview-music").addEventListener("click", async () => {
+        if (state.introMusicId === "none") {
+          showToast("Hãy chọn 1 bản nhạc dạo để nghe thử.", "info");
+          return;
+        }
+        setEqualizerActive(true);
+        await playIntroMusic(state.introMusicId);
+        setEqualizerActive(false);
+      });
+      document.getElementById("btn-stop-music").addEventListener("click", () => {
+        stopIntroMusic();
+        setEqualizerActive(false);
+      });
+
+      // Step 1 events
+      document.getElementById("chk-intro").addEventListener("change", (e) => {
+        getActivePart().includeIntro = e.target.checked;
+        syncIntroVisibility();
+        updateAllStats();
+      });
+      document.getElementById("intro-text").addEventListener("input", (e) => {
+        getActivePart().introText = e.target.value;
+        updateAllStats();
+      });
+      document.getElementById("narrator-voice").addEventListener("change", (e) => {
+        getActivePart().narratorVoiceId = e.target.value;
+      });
+      document.getElementById("narrator-rate").addEventListener("input", (e) => {
+        getActivePart().narratorRate = Number(e.target.value) || 0;
+      });
+      document.getElementById("intro-pause").addEventListener("input", (e) => {
+        getActivePart().introPause = Number(e.target.value) || 0;
+        updateAllStats();
+      });
+      document.getElementById("chk-twice").addEventListener("change", (e) => {
+        getActivePart().readTwice = e.target.checked;
+        updateAllStats();
+      });
+      document.getElementById("chk-transition").addEventListener("change", (e) => {
+        getActivePart().useTransition = e.target.checked;
+        updateAllStats();
+      });
+      document.getElementById("transition-text").addEventListener("input", (e) => {
+        getActivePart().transitionText = e.target.value;
+      });
+      document.getElementById("between-pause").addEventListener("input", (e) => {
+        getActivePart().betweenPause = Number(e.target.value) || 4;
+        updateAllStats();
+      });
+
+      document.getElementById("btn-test-narrator").addEventListener("click", async () => {
+        const part = getActivePart();
+        const txt = (part.introText || "").trim().slice(0, 120) || "You will hear a conversation. Listen carefully.";
+        setEqualizerActive(true);
+        await speakText(txt, part.narratorVoiceId, Number(part.narratorRate) || 0, 1.0);
+        setEqualizerActive(false);
+      });
+
+      document.querySelectorAll("[data-intro-tpl]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const tpl = INTRO_TEMPLATES[btn.dataset.introTpl];
+          if (tpl) {
+            getActivePart().introText = tpl;
+            document.getElementById("intro-text").value = tpl;
+            updateAllStats();
+            showToast("Đã chèn mẫu lời dẫn.", "info");
+          }
+        });
+      });
+
+      // Step 2 events
+      document.getElementById("script-input").addEventListener("input", (e) => {
+        const part = getActivePart();
+        part.script = e.target.value;
+        ensureSpeakersSynced(part);
+        renderSpeakers();
+        renderBubblePreview();
+        updateAllStats();
+      });
+
+      document.getElementById("btn-format-script").addEventListener("click", () => {
+        const part = getActivePart();
+        const lines = (part.script || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        part.script = lines.join("\n\n");
+        document.getElementById("script-input").value = part.script;
+        ensureSpeakersSynced(part);
+        renderSpeakers();
+        renderBubblePreview();
+        updateAllStats();
+        showToast("Đã chuẩn hóa khoảng dòng.", "success");
+      });
+
+      document.getElementById("btn-clear-script").addEventListener("click", () => {
+        const part = getActivePart();
+        part.script = "";
+        part.speakers = {};
+        document.getElementById("script-input").value = "";
+        renderSpeakers();
+        renderBubblePreview();
+        updateAllStats();
+      });
+
+      document.getElementById("tab-edit").addEventListener("click", () => {
+        state.viewMode = "edit";
+        document.getElementById("script-edit-wrap").classList.remove("hidden");
+        document.getElementById("script-preview-wrap").classList.add("hidden");
+        document.getElementById("tab-edit").className = "px-3 py-1 rounded-md text-xs font-semibold bg-white text-sky-700 shadow-sm transition";
+        document.getElementById("tab-preview").className = "px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+      });
+
+      document.getElementById("tab-preview").addEventListener("click", () => {
+        state.viewMode = "preview";
+        document.getElementById("script-edit-wrap").classList.add("hidden");
+        document.getElementById("script-preview-wrap").classList.remove("hidden");
+        document.getElementById("tab-preview").className = "px-3 py-1 rounded-md text-xs font-semibold bg-white text-sky-700 shadow-sm transition";
+        document.getElementById("tab-edit").className = "px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+        renderBubblePreview();
+      });
+
+      document.getElementById("script-preview-wrap").addEventListener("click", async (e) => {
+        const card = e.target.closest("[data-preview-line]");
+        if (!card) return;
+        const part = getActivePart();
+        const lines = parseLines(part.script);
+        const line = lines[parseInt(card.dataset.previewLine, 10)];
+        if (!line) return;
+        const cfg = part.speakers[line.speaker] || {};
+        state.activePartId = part.id;
+        state.activeLineId = line.id;
+        renderBubblePreview();
+        document.getElementById("now-speaker").textContent = line.speaker;
+        document.getElementById("now-line").textContent = line.text;
+        document.getElementById("phase-badge").textContent = "Nghe thử câu";
+        setEqualizerActive(true);
+        await speakText(line.text, cfg.voiceId || part.narratorVoiceId, Number(cfg.ratePct) || 0, Number(cfg.pitch) || 1.0);
+        setEqualizerActive(false);
+        state.activeLineId = null;
+        renderBubblePreview();
+      });
+
+      document.getElementById("preset-select").addEventListener("change", (e) => {
+        const key = e.target.value;
+        if (!key) return;
+        if (key === "full_exam") {
+          state.parts = [
+            createPart("Part 1 - True/False", PRESETS.family.intro, PRESETS.family.script),
+            createPart("Part 2 - Gap Fill", PRESETS.edison.intro, PRESETS.edison.script)
+          ];
+          state.activePartIdx = 0;
+          syncFormFromActivePart();
+          showToast("Đã nạp đề thi mẫu gồm 2 Part hoàn chỉnh!", "success");
+        } else if (PRESETS[key]) {
+          const part = getActivePart();
+          part.introText = PRESETS[key].intro;
+          part.script = PRESETS[key].script;
+          part.speakers = {};
+          syncFormFromActivePart();
+          showToast(`Đã nạp bài mẫu: ${PRESETS[key].title}`, "success");
+        }
+        e.target.value = "";
+      });
+
+      document.getElementById("btn-import-file").addEventListener("click", () => document.getElementById("file-input").click());
+      document.getElementById("file-input").addEventListener("change", (e) => {
+        handleFileImport(e.target.files[0]);
+        e.target.value = "";
+      });
+
+      // Step 3 events
+      document.getElementById("turn-pause").addEventListener("input", (e) => {
+        const v = parseFloat(e.target.value) || 0.8;
+        getActivePart().turnPause = v;
+        document.getElementById("turn-pause-val").textContent = `${v.toFixed(1)} s`;
+        updateAllStats();
+      });
+
+      document.getElementById("btn-auto-assign").addEventListener("click", () => {
+        const part = getActivePart();
+        const used = new Set();
+        Object.keys(part.speakers).forEach((sp, idx) => {
+          const vid = pickCatalogVoiceForSpeaker(sp, idx, used, part.narratorVoiceId);
+          used.add(vid);
+          part.speakers[sp].voiceId = vid;
+        });
+        renderSpeakers();
+        showToast("Đã tự động phối các giọng thật khác nhau cho từng nhân vật!", "success");
+      });
+
+      const spList = document.getElementById("speakers-list");
+      spList.addEventListener("click", async (e) => {
+        const btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        const part = getActivePart();
+        const sp = btn.dataset.speaker;
+        if (!part.speakers[sp]) return;
+        if (btn.dataset.action === "filter-gender") {
+          part.speakers[sp].genderFilter = btn.dataset.gender;
+          renderSpeakers();
+        } else if (btn.dataset.action === "test-speaker") {
+          const lines = parseLines(part.script);
+          const sample = lines.find(l => l.speaker === sp)?.text || `Hello! My name is ${sp}. Nice to meet you.`;
+          const cfg = part.speakers[sp];
+          setEqualizerActive(true);
+          document.getElementById("now-speaker").textContent = sp;
+          document.getElementById("now-line").textContent = sample;
+          document.getElementById("phase-badge").textContent = "Nghe thử vai";
+          await speakText(sample, cfg.voiceId, Number(cfg.ratePct) || 0, Number(cfg.pitch) || 1.0);
+          setEqualizerActive(false);
+        }
+      });
+
+      spList.addEventListener("change", (e) => {
+        const el = e.target;
+        const part = getActivePart();
+        const sp = el.dataset.speaker;
+        if (sp && part.speakers[sp] && el.dataset.action === "change-voice") {
+          part.speakers[sp].voiceId = el.value;
+          renderSpeakers();
+        }
+      });
+
+      spList.addEventListener("input", (e) => {
+        const el = e.target;
+        const part = getActivePart();
+        const sp = el.dataset.speaker;
+        if (!sp || !part.speakers[sp]) return;
+        if (el.dataset.action === "change-rate") {
+          const val = parseInt(el.value, 10) || 0;
+          part.speakers[sp].ratePct = val;
+          const lbl = document.querySelector(`[data-rate-label="${sp}"]`);
+          if (lbl) lbl.textContent = `${val >= 0 ? "+" : ""}${val}%`;
+        } else if (el.dataset.action === "change-pitch") {
+          const val = parseFloat(el.value) || 1.0;
+          part.speakers[sp].pitch = val;
+          const lbl = document.querySelector(`[data-pitch-label="${sp}"]`);
+          if (lbl) lbl.textContent = val.toFixed(1);
+        }
+      });
+
+      // Player & Export events
+      document.getElementById("mp3-bitrate").addEventListener("change", updateAllStats);
+      // Interactive scrub / seek bar (drag or click to jump to any step)
+      const progSlider = document.getElementById("progress-slider");
+      if (progSlider) {
+        progSlider.addEventListener("input", (e) => {
+          if (!state.queue.length) {
+            state.queue = buildQueue();
+            progSlider.max = Math.max(0, state.queue.length - 1);
+          }
+          if (!state.queue.length) return;
+          state.isScrubbing = true;
+          const idx = Math.max(0, Math.min(state.queue.length - 1, parseInt(e.target.value, 10) || 0));
+          const pct = Math.round(((idx + 1) / state.queue.length) * 100);
+          const item = state.queue[idx];
+          document.getElementById("progress-bar").style.width = `${pct}%`;
+          document.getElementById("progress-step").textContent = `Bước ${idx + 1} / ${state.queue.length}`;
+          document.getElementById("progress-pct").textContent = `${pct}%`;
+          if (item) {
+            document.getElementById("phase-badge").textContent = `Tua → ${item.phase}`;
+            document.getElementById("now-speaker").textContent = item.speaker;
+            document.getElementById("now-line").textContent = item.text;
+          }
+        });
+        progSlider.addEventListener("change", (e) => {
+          state.isScrubbing = false;
+          if (!state.queue.length) {
+            state.queue = buildQueue();
+          }
+          if (!state.queue.length) return;
+          const idx = Math.max(0, Math.min(state.queue.length - 1, parseInt(e.target.value, 10) || 0));
+          stopIntroMusic();
+          stopCurrentHtmlAudio();
+          if (state.waitTimer) {
+            clearTimeout(state.waitTimer);
+            state.waitTimer = null;
+          }
+          try { if (synth) synth.cancel(); } catch (err) {}
+          state.queueIdx = idx;
+          state.isPlaying = true;
+          state.isPaused = false;
+          updatePlayerUI();
+          runQueueStep();
+        });
+      }
+
+      document.getElementById("btn-play").addEventListener("click", startPlayback);
+      document.getElementById("btn-stop").addEventListener("click", stopPlayback);
+      document.getElementById("btn-prev").addEventListener("click", () => {
+        if (!state.queue.length) return;
+        stopIntroMusic();
+        if (state.waitTimer) clearTimeout(state.waitTimer);
+        state.queueIdx = Math.max(0, state.queueIdx - 1);
+        state.isPlaying = true;
+        state.isPaused = false;
+        runQueueStep();
+      });
+      document.getElementById("btn-next").addEventListener("click", () => {
+        if (!state.queue.length) return;
+        stopIntroMusic();
+        if (state.waitTimer) clearTimeout(state.waitTimer);
+        state.queueIdx = Math.min(state.queue.length - 1, state.queueIdx + 1);
+        state.isPlaying = true;
+        state.isPaused = false;
+        runQueueStep();
+      });
+
+      document.getElementById("btn-generate-preview").addEventListener("click", generateAndPreview);
+      document.getElementById("btn-export-mp3-tab").addEventListener("click", startRecordToMP3);
+
+      // Cambridge AI Voice Modal
+      const aiModal = document.getElementById("ai-voice-modal");
+      const closeAiModal = () => { aiModal.classList.add("hidden"); aiModal.classList.remove("flex"); };
+      document.getElementById("btn-open-ai-voice").addEventListener("click", () => { aiModal.classList.remove("hidden"); aiModal.classList.add("flex"); });
+      document.getElementById("btn-close-ai-modal").addEventListener("click", closeAiModal);
+      document.getElementById("btn-ok-ai-modal").addEventListener("click", closeAiModal);
+      aiModal.addEventListener("click", (e) => { if (e.target === aiModal) closeAiModal(); });
+      document.getElementById("chk-natural-prosody").addEventListener("change", (e) => {
+        state.naturalProsody = e.target.checked;
+        showToast(state.naturalProsody ? "Đã bật ngắt nghỉ tự nhiên chuẩn Cambridge." : "Đã tắt tách nhịp lấy hơi.", "info");
+      });
+
+      // Cross-browser AI TTS mode controls
+      const syncAiModalControls = () => {
+        document.querySelectorAll('input[name="ai-mode-radio"]').forEach(r => {
+          r.checked = (r.value === state.aiMode);
+        });
+        const keyWrap = document.getElementById("openai-key-wrap");
+        const keyInput = document.getElementById("openai-api-key");
+        if (keyWrap) keyWrap.classList.toggle("hidden", state.aiMode !== "openai");
+        if (keyInput && !keyInput.value) keyInput.value = state.aiApiKey;
+      };
+      syncAiModalControls();
+      document.querySelectorAll('input[name="ai-mode-radio"]').forEach(r => {
+        r.addEventListener("change", (e) => {
+          state.aiMode = e.target.value;
+          try { localStorage.setItem("els_ai_mode", state.aiMode); } catch (err) {}
+          syncAiModalControls();
+          loadOSVoices();
+          showToast(state.aiMode === "openai"
+            ? "Đã chọn AI Người thật (nhập API Key rồi nhấn Lưu & Áp dụng)."
+            : "Đã chuyển về giọng miễn phí của trình duyệt.", "info");
+        });
+      });
+      document.getElementById("btn-save-ai-key").addEventListener("click", () => {
+        const key = (document.getElementById("openai-api-key").value || "").trim();
+        if (!key) {
+          showToast("Vui lòng dán OpenAI API Key hợp lệ (sk-...).", "warning");
+          return;
+        }
+        state.aiApiKey = key;
+        state.aiMode = "openai";
+        try {
+          localStorage.setItem("els_openai_key", key);
+          localStorage.setItem("els_ai_mode", "openai");
+        } catch (err) {}
+        ttsAudioCache.clear();
+        loadOSVoices();
+        closeAiModal();
+        showToast("Đã kích hoạt 10 giọng AI Người thật trên mọi trình duyệt!", "success");
+      });
+
+      // Modal
+      const modal = document.getElementById("guide-modal");
+      document.getElementById("btn-open-guide").addEventListener("click", () => { modal.classList.remove("hidden"); modal.classList.add("flex"); });
+      const closeModal = () => { modal.classList.add("hidden"); modal.classList.remove("flex"); };
+      document.getElementById("btn-close-guide").addEventListener("click", closeModal);
+      document.getElementById("btn-ok-guide").addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
+      document.getElementById("btn-voice-status").addEventListener("click", () => {
+        loadOSVoices();
+        showToast(`Đã làm mới: tìm thấy ${state.osVoices.length} giọng thật khác nhau trên máy!`, "info");
+      });
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      initEqualizer();
+      renderIntroMusicSelect();
+      renderVoiceCatalogDrawer();
+      loadOSVoices();
+      if (synth && typeof synth.onvoiceschanged !== "undefined") {
+        synth.onvoiceschanged = loadOSVoices;
+      }
+
+      // Initialize with Part 1 (from screenshot) ready to go
+      state.parts = [
+        createPart("Part 1 - Family Life", PRESETS.family.intro, PRESETS.family.script)
+      ];
+      state.activePartIdx = 0;
+      bindEvents();
+      syncFormFromActivePart();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
